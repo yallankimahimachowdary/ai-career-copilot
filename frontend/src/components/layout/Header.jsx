@@ -48,7 +48,7 @@ export function Header({ activeResume, onSelectDemoResume, isConnected, onRefres
                 Demo
               </span>
             )}
-            <span className="text-[10px] text-[var(--color-primary)] bg-[var(--color-surface)] border border-[var(--color-border)] px-1.5 py-0.5 rounded font-mono font-medium shrink-0">
+            <span className="text-[10px] text-[var(--color-accent-text)] bg-[var(--color-surface)] border border-[var(--color-border)] px-1.5 py-0.5 rounded font-mono font-medium shrink-0">
               {activeResume.skills_count || activeResume.parsed_data?.skills?.length || 0} skills
             </span>
           </div>
@@ -62,7 +62,7 @@ export function Header({ activeResume, onSelectDemoResume, isConnected, onRefres
           variant="secondary"
           size="sm"
           onClick={onSelectDemoResume}
-          className="text-xs border-[var(--color-border)] text-[var(--color-primary)] hover:bg-[var(--color-surface-secondary)] hidden sm:inline-flex"
+          className="text-xs border-[var(--color-border)] text-[var(--color-link)] hover:bg-[var(--color-surface-secondary)] hidden sm:inline-flex"
         >
           <Sparkles className="h-3.5 w-3.5 text-[var(--color-primary)] mr-1" />
           Demo Profile

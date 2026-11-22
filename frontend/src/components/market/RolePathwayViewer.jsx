@@ -121,10 +121,10 @@ export function RolePathwayViewer({ activeResume, defaultRole = "Software Engine
           <Card className="border-[var(--color-border)] bg-[var(--color-surface-secondary)]">
             <CardContent className="p-5 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-[var(--color-primary)] uppercase tracking-wider">
+                <span className="text-xs font-mono font-bold text-[var(--color-accent-text)] uppercase tracking-wider">
                   Progression Graph Hierarchy
                 </span>
-                <Badge variant="outline" className="bg-[var(--color-surface)] text-[var(--color-primary)] border-[var(--color-border)]">
+                <Badge variant="outline" className="bg-[var(--color-surface)] text-[var(--color-text-primary)] border-[var(--color-border)]">
                   {pathwayData.total_reachable_roles} Reachable Roles Found
                 </Badge>
               </div>
@@ -147,7 +147,7 @@ export function RolePathwayViewer({ activeResume, defaultRole = "Software Engine
                   <CardHeader className="pb-3 border-b border-[var(--color-border)]">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="p-1 rounded-md bg-[var(--color-surface-secondary)] text-[var(--color-primary)]">
+                        <span className="p-1 rounded-md bg-[var(--color-surface-secondary)] text-[var(--color-text-primary)]">
                           <Award className="h-4 w-4" />
                         </span>
                         <div>

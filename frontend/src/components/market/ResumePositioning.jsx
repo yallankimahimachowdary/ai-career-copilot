@@ -57,7 +57,7 @@ export function ResumePositioning({ positioning }) {
             <div className="space-y-2">
               <div className="flex items-center gap-2">
                 <Compass className="h-4 w-4 text-[var(--color-primary)]" />
-                <span className="text-xs font-mono font-bold text-[var(--color-primary)] uppercase tracking-wider">
+                <span className="text-xs font-mono font-bold text-[var(--color-accent-text)] uppercase tracking-wider">
                   Candidate Market Alignment
                 </span>
               </div>
@@ -174,7 +174,7 @@ export function ResumePositioning({ positioning }) {
         {competitive_locations.length > 0 && (
           <Card className="border-[var(--color-border)] bg-[var(--color-surface)]">
             <CardHeader>
-              <CardTitle className="text-sm flex items-center gap-2 text-[var(--color-primary)]">
+              <CardTitle className="text-sm flex items-center gap-2 text-[var(--color-text-primary)]">
                 <MapPin className="h-4 w-4" />
                 Most Competitive Geographic Markets
               </CardTitle>

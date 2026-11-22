@@ -43,7 +43,7 @@ export function SalaryChart({ salaryBand, topPayingCompanies = [], narrative }) 
       return (
         <div className="p-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] shadow-lg text-xs space-y-1">
           <div className="font-bold text-[var(--color-text-primary)]">{data.label || data.name}</div>
-          <div className="text-[var(--color-primary)] font-mono font-semibold">
+          <div className="text-[var(--color-text-primary)] font-mono font-semibold">
             {formatCurrency(data.value || data.salary)} / yr
           </div>
           {data.count && (
@@ -72,8 +72,8 @@ export function SalaryChart({ salaryBand, topPayingCompanies = [], narrative }) 
           </span>
         </div>
         <div className="p-3.5 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-border)] text-center shadow-sm">
-          <span className="text-[11px] text-[var(--color-primary)] block font-semibold">Median Market</span>
-          <span className="text-lg font-bold text-[var(--color-primary)] font-mono">
+          <span className="text-[11px] text-[var(--color-text-secondary)] block font-semibold">Median Market</span>
+          <span className="text-lg font-bold text-[var(--color-text-primary)] font-mono">
             {formatCurrency(salaryBand.median_annual)}
           </span>
         </div>
@@ -169,7 +169,7 @@ export function SalaryChart({ salaryBand, topPayingCompanies = [], narrative }) 
       {/* Narrative block */}
       {narrative && (
         <div className="p-4 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-border)] text-xs text-[var(--color-text-primary)] leading-relaxed space-y-1">
-          <div className="flex items-center gap-1.5 font-semibold text-[var(--color-primary)]">
+          <div className="flex items-center gap-1.5 font-semibold text-[var(--color-text-primary)]">
             <Info className="h-3.5 w-3.5 text-[var(--color-primary)]" />
             <span>Market Intelligence Summary:</span>
           </div>

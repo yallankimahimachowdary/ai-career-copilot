@@ -42,7 +42,7 @@ export function MatchDetailModal({ match, resumeId, open, onOpenChange, onStartC
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pr-6">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-mono font-bold text-[var(--color-primary)] uppercase tracking-wider">
+              <span className="text-xs font-mono font-bold text-[var(--color-accent-text)] uppercase tracking-wider">
                 Rank #{match.rank || 1} Recommendation
               </span>
               {match.remote_allowed && (
@@ -53,7 +53,7 @@ export function MatchDetailModal({ match, resumeId, open, onOpenChange, onStartC
             </div>
             <DialogTitle>{match.title}</DialogTitle>
             <DialogDescription className="flex items-center gap-3 mt-1 text-[var(--color-text-secondary)]">
-              <span className="text-[var(--color-primary)] font-semibold">{match.company_name || "Not specified"}</span>
+              <span className="text-[var(--color-text-primary)] font-semibold">{match.company_name || "Not specified"}</span>
               <span className="flex items-center gap-1 text-[var(--color-text-secondary)]">
                 <MapPin className="h-3 w-3" />
                 {match.location || "Not specified"}
@@ -80,7 +80,7 @@ export function MatchDetailModal({ match, resumeId, open, onOpenChange, onStartC
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="p-3 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-border)] text-center">
             <span className="text-[11px] text-[var(--color-text-muted)] block">Final Fit Score</span>
-            <span className="text-lg font-bold text-[var(--color-primary)] font-mono">
+            <span className="text-lg font-bold text-[var(--color-text-primary)] font-mono">
               {formatPercent(match.final_score)}
             </span>
           </div>
@@ -98,7 +98,7 @@ export function MatchDetailModal({ match, resumeId, open, onOpenChange, onStartC
           </div>
           <div className="p-3 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-border)] text-center">
             <span className="text-[11px] text-[var(--color-text-muted)] block">Vector Semantic Sim</span>
-            <span className="text-lg font-bold text-[var(--color-primary)] font-mono">
+            <span className="text-lg font-bold text-[var(--color-text-primary)] font-mono">
               {formatPercent(match.semantic_score)}
             </span>
           </div>
@@ -155,7 +155,7 @@ export function MatchDetailModal({ match, resumeId, open, onOpenChange, onStartC
                 </div>
                 <div>
                   <span className="text-[var(--color-text-secondary)] block">Title Overlap Score:</span>
-                  <span className="text-[var(--color-primary)] font-semibold">{formatPercent(features.title_similarity)}</span>
+                  <span className="text-[var(--color-text-primary)] font-semibold">{formatPercent(features.title_similarity)}</span>
                 </div>
                 <div>
                   <span className="text-[var(--color-text-secondary)] block">Education Ordinal Level:</span>

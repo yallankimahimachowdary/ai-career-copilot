@@ -37,7 +37,7 @@ export function ThemeToggle({ className = "" }) {
         onClick={() => setTheme("light")}
         className={`flex items-center justify-center h-7 w-7 rounded-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-link)] ${
           theme === "light"
-            ? "bg-[var(--color-surface)] text-[var(--color-primary)] shadow-xs font-semibold"
+            ? "bg-[var(--color-surface)] text-[var(--color-text-primary)] shadow-xs font-semibold"
             : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
         }`}
       >
@@ -55,7 +55,7 @@ export function ThemeToggle({ className = "" }) {
         onClick={() => setTheme("dark")}
         className={`flex items-center justify-center h-7 w-7 rounded-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-link)] ${
           theme === "dark"
-            ? "bg-[var(--color-surface)] text-[var(--color-link)] shadow-xs font-semibold"
+            ? "bg-[var(--color-surface)] text-[var(--color-text-primary)] shadow-xs font-semibold"
             : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
         }`}
       >

@@ -36,7 +36,7 @@ export function DemandHeatmap({ locations = [], hottestMarket, narrative }) {
       return (
         <div className="p-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] shadow-lg text-xs space-y-1">
           <div className="font-bold text-[var(--color-text-primary)]">{d.name}</div>
-          <div className="text-[var(--color-primary)] font-mono">
+          <div className="text-[var(--color-text-primary)] font-mono">
             {d.count} job postings ({d.percentage}%)
           </div>
           {d.salary && (
@@ -56,7 +56,7 @@ export function DemandHeatmap({ locations = [], hottestMarket, narrative }) {
       {/* Top Callout Banner */}
       {hottestMarket && (
         <div className="flex items-center justify-between p-4 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-border)] text-xs">
-          <div className="flex items-center gap-2 text-[var(--color-primary)]">
+          <div className="flex items-center gap-2 text-[var(--color-text-primary)]">
             <Flame className="h-4 w-4 text-[var(--color-primary)] shrink-0" />
             <span>
               Highest Concentration Market: <strong className="text-[var(--color-text-primary)]">{hottestMarket}</strong>
@@ -124,7 +124,7 @@ export function DemandHeatmap({ locations = [], hottestMarket, narrative }) {
           >
             <div className="flex items-center justify-between">
               <span className="font-semibold text-[var(--color-text-primary)] text-sm truncate">{loc.location}</span>
-              <span className="text-xs font-mono text-[var(--color-primary)] font-bold">{loc.percentage}%</span>
+              <span className="text-xs font-mono text-[var(--color-text-primary)] font-bold">{loc.percentage}%</span>
             </div>
             <div className="flex items-center justify-between text-xs text-[var(--color-text-secondary)] pt-1 border-t border-[var(--color-border)]">
               <span>Avg: {formatCurrency(loc.avg_annual_salary)}</span>

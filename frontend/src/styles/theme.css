@@ -13,20 +13,20 @@
   --color-navy: #102B53; /* Space Cadet: headings, brand */
 
   /* Surfaces */
-  --color-background: #F6F8FC;
+  --color-background: #F8F5FA;
   --color-surface: #FFFFFF;
-  --color-surface-secondary: #EDF1F8;
-  --color-surface-lavender: #EFE6F2;
+  --color-surface-secondary: #F1EBF5;
+  --color-surface-lavender: #E6D8EB;
 
   /* Text */
   --color-text-primary: #102B53;
   --color-text-secondary: #4A5C78;
-  --color-text-muted: #5B6B84; /* Minimum allowed for small text */
+  --color-text-muted: #536280; /* Minimum allowed for small text */
   --color-text-inverse: #FFFFFF;
 
   /* Borders and shadow */
-  --color-border: #DCE3EE;
-  --color-border-strong: #C5D0E0;
+  --color-border: #E3DAEA;
+  --color-border-strong: #D2C5DD;
   --shadow-card: 0 1px 2px rgba(16, 43, 83, 0.06), 0 4px 12px rgba(16, 43, 83, 0.06);
   --shadow-raised: 0 2px 4px rgba(16, 43, 83, 0.08), 0 10px 24px rgba(16, 43, 83, 0.10);
 
@@ -34,6 +34,9 @@
   --color-lavender: #CEB5D4;
   --color-azure: #4E7AB1;
   --color-sky: #7D9FC0;
+  --color-accent: #CEB5D4;
+  --color-on-accent: #102B53;
+  --color-accent-text: #5E3B66;
 
   /* Status */
   --color-success: #1F7A5A;
@@ -66,7 +69,7 @@
   --color-background: #0B1626;
   --color-surface: #111F33;
   --color-surface-secondary: #182A44;
-  --color-surface-lavender: #251F3A;
+  --color-surface-lavender: #2A2347;
 
   /* Text */
   --color-text-primary: #E8EEF7;
@@ -84,6 +87,9 @@
   --color-lavender: #8E78A8;
   --color-azure: #6F9AD0;
   --color-sky: #7D9FC0;
+  --color-accent: #CEB5D4;
+  --color-on-accent: #102B53;
+  --color-accent-text: #CEB5D4;
 
   /* Status */
   --color-success: #4FC39A;

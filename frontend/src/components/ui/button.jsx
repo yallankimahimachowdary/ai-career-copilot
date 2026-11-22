@@ -10,7 +10,7 @@ export const Button = React.forwardRef(
       primary:
         "bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] active:bg-[var(--color-primary-active)] text-[var(--color-text-inverse)] shadow-xs active:scale-[0.98]",
       secondary:
-        "bg-[var(--color-surface-secondary)] hover:bg-[var(--color-surface)] text-[var(--color-text-primary)] border border-[var(--color-border)] active:scale-[0.98]",
+        "bg-[color-mix(in_srgb,var(--color-accent)_35%,transparent)] dark:bg-[color-mix(in_srgb,var(--color-accent)_18%,transparent)] hover:bg-[color-mix(in_srgb,var(--color-accent)_45%,transparent)] dark:hover:bg-[color-mix(in_srgb,var(--color-accent)_25%,transparent)] text-[var(--color-on-accent)] dark:text-[var(--color-accent-text)] border border-[var(--color-border)] active:scale-[0.98]",
       outline:
         "border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-secondary)] text-[var(--color-text-primary)]",
       ghost:

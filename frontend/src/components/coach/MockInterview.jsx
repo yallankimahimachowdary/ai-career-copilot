@@ -93,7 +93,7 @@ export function MockInterview({
         <CardContent className="p-6 space-y-6">
           {/* Question Text Box */}
           <div className="space-y-2">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-[var(--color-primary)] font-semibold">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-[var(--color-accent-text)] font-semibold">
               Interviewer Prompt ({question.id || "Question"}):
             </div>
             <h3 className="text-lg font-bold text-[var(--color-text-primary)] leading-relaxed">{question.question}</h3>

@@ -82,7 +82,7 @@ export function MatchDashboard({
               <div className="flex flex-col justify-center px-2 space-y-1">
                 <div className="flex justify-between text-xs text-[var(--color-text-secondary)]">
                   <span>Min Score:</span>
-                  <span className="font-mono text-[var(--color-primary)] font-semibold">{minScore}%</span>
+                  <span className="font-mono text-[var(--color-text-primary)] font-semibold">{minScore}%</span>
                 </div>
                 <input
                   type="range"

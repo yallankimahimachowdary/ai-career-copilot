@@ -85,7 +85,7 @@ export function JobMatchCard({ match, onSelect }) {
 
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-lg font-bold text-[var(--color-text-primary)] group-hover:text-[var(--color-primary)] transition-colors">
+                <h3 className="text-lg font-bold text-[var(--color-text-primary)] group-hover:text-[var(--color-link)] transition-colors">
                   {match.title}
                 </h3>
                 {isInactive && (

@@ -176,7 +176,7 @@ export function CoachDashboard({
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-mono text-[var(--color-primary)] bg-[var(--color-surface)] border border-[var(--color-border)] px-2 py-0.5 rounded-full shrink-0">
+            <span className="text-[11px] font-mono text-[var(--color-accent-text)] bg-[var(--color-surface)] border border-[var(--color-border)] px-2 py-0.5 rounded-full shrink-0">
               {elapsedSeconds}s
             </span>
           </CardContent>

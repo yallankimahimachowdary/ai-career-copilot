@@ -45,7 +45,7 @@ export function TrendingSkills({ skills = [], totalPostings = 0, narrative }) {
       return (
         <div className="p-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] shadow-lg text-xs space-y-1">
           <div className="font-bold text-[var(--color-text-primary)]">{d.name}</div>
-          <div className="text-[var(--color-primary)] font-mono font-semibold">
+          <div className="text-[var(--color-text-primary)] font-mono font-semibold">
             {d.count} job postings ({d.percentage}%)
           </div>
           <div className="text-[var(--color-text-secondary)] capitalize">Demand Signal: {d.signal}</div>

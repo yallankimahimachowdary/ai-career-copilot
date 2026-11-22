@@ -116,7 +116,7 @@ export function Sidebar({ isConnected = true, isOpen = false, onClose }) {
                   className={({ isActive }) =>
                     `group relative flex items-start gap-3 rounded-xl p-2.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-link)] ${
                       isActive
-                        ? "bg-[var(--color-surface-secondary)] border-l-4 border-l-[var(--color-primary)] border-y border-r border-[var(--color-border)] text-[var(--color-primary)] shadow-xs font-semibold"
+                        ? "bg-[color-mix(in_srgb,var(--color-accent)_35%,transparent)] dark:bg-[color-mix(in_srgb,var(--color-accent)_18%,transparent)] border-l-4 border-l-[var(--color-primary)] border-y border-r border-[var(--color-border)] text-[var(--color-text-primary)] shadow-xs font-semibold"
                         : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-secondary)] border border-transparent"
                     }`
                   }
@@ -139,14 +139,14 @@ export function Sidebar({ isConnected = true, isOpen = false, onClose }) {
                             className={`h-3.5 w-3.5 transition-transform ${
                               isActive
                                 ? "text-[var(--color-primary)] translate-x-0.5"
-                                : "text-[var(--color-text-muted)] group-hover:text-[var(--color-primary)]"
+                                : "text-[var(--color-text-muted)] group-hover:text-[var(--color-link)]"
                             }`}
                           />
                         </div>
                         <span className="text-xs text-[var(--color-text-secondary)] block mt-0.5 leading-tight truncate">
                           {item.description}
                         </span>
-                        <span className="inline-block text-[10px] font-mono font-medium text-[var(--color-primary)] bg-[var(--color-surface)] border border-[var(--color-border)] px-1.5 py-0.5 rounded-md mt-1">
+                        <span className="inline-block text-[10px] font-mono font-medium text-[var(--color-text-primary)] bg-[var(--color-surface)] border border-[var(--color-border)] px-1.5 py-0.5 rounded-md mt-1">
                           {item.badge}
                         </span>
                       </div>
@@ -163,7 +163,7 @@ export function Sidebar({ isConnected = true, isOpen = false, onClose }) {
           {user && (
             <div className="flex items-center justify-between p-2 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-border)]">
               <div className="flex items-center gap-2 min-w-0">
-                <div className="h-7 w-7 rounded-full bg-[var(--color-surface)] text-[var(--color-primary)] flex items-center justify-center shrink-0 border border-[var(--color-border)]">
+                <div className="h-7 w-7 rounded-full bg-[var(--color-surface)] text-[var(--color-text-primary)] flex items-center justify-center shrink-0 border border-[var(--color-border)]">
                   <User className="h-3.5 w-3.5" />
                 </div>
                 <div className="min-w-0">

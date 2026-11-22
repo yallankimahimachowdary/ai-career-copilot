@@ -48,7 +48,7 @@ export function SkillGapReport({ report, activeResume }) {
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-3 flex-1 min-w-0">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-[var(--color-primary)] uppercase tracking-wider">
+                <span className="text-xs font-mono font-bold text-[var(--color-accent-text)] uppercase tracking-wider">
                   Diagnostic Assessment
                 </span>
                 <Badge variant="primary">Target: {report.job_title}</Badge>
@@ -147,7 +147,7 @@ export function SkillGapReport({ report, activeResume }) {
                               href={res.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-[var(--color-primary)] hover:underline font-medium inline-flex items-center gap-1"
+                              className="text-[var(--color-link)] hover:underline font-medium inline-flex items-center gap-1"
                             >
                               <span>{res.title || res.name || "Resource"}</span>
                               {res.provider && <span className="text-[10px] text-[var(--color-text-secondary)]">({res.provider})</span>}
@@ -206,7 +206,7 @@ export function SkillGapReport({ report, activeResume }) {
       {roadmap.length > 0 && (
         <Card className="border-[var(--color-border)] bg-[var(--color-surface)]">
           <CardHeader>
-            <CardTitle className="text-base flex items-center gap-2 text-[var(--color-primary)]">
+            <CardTitle className="text-base flex items-center gap-2 text-[var(--color-text-primary)]">
               <TrendingUp className="h-4 w-4" />
               Actionable 7-to-10 Day Learning Roadmap
             </CardTitle>
@@ -218,7 +218,7 @@ export function SkillGapReport({ report, activeResume }) {
                   key={idx}
                   className="flex items-start gap-3 p-3 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-border)] text-xs text-[var(--color-text-primary)]"
                 >
-                  <div className="h-5 w-5 rounded-full bg-[var(--color-surface)] text-[var(--color-primary)] border border-[var(--color-border)] font-bold font-mono text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="h-5 w-5 rounded-full bg-[var(--color-surface)] text-[var(--color-accent-text)] border border-[var(--color-border)] font-bold font-mono text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                     {idx + 1}
                   </div>
                   <span className="leading-relaxed pt-0.5">{item}</span>

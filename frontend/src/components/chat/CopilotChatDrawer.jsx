@@ -149,7 +149,7 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
           <div>
             <div className="flex items-center gap-2">
               <span className="text-sm font-bold text-[var(--color-text-primary)]">AI Career Copilot</span>
-              <span className="text-[10px] font-mono bg-[var(--color-surface-secondary)] text-[var(--color-primary)] border border-[var(--color-border)] px-1.5 py-0.5 rounded font-medium">
+              <span className="text-[10px] font-mono bg-[var(--color-surface-secondary)] text-[var(--color-accent-text)] border border-[var(--color-border)] px-1.5 py-0.5 rounded font-medium">
                 Adaptive Router
               </span>
             </div>
@@ -180,7 +180,7 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
               <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-[var(--color-text-muted)]">
                 <div className="flex items-center gap-1.5 bg-[var(--color-surface-secondary)] px-2 py-0.5 rounded-full border border-[var(--color-border)]">
                   <Compass className="h-3 w-3 text-[var(--color-primary)]" />
-                  <span className="font-semibold text-[var(--color-primary)]">
+                  <span className="font-semibold text-[var(--color-text-primary)]">
                     {m.router_decision.strategy_selected || m.router_decision.intent}
                   </span>
                   {m.router_decision.confidence != null && (
@@ -271,7 +271,7 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
                     const trimmed = block.trim()
                     if (trimmed.startsWith("### ")) {
                       return (
-                        <h4 key={bIdx} className="font-bold text-sm text-[var(--color-primary)] pt-1">
+                        <h4 key={bIdx} className="font-bold text-sm text-[var(--color-text-primary)] pt-1">
                           {trimmed.slice(4)}
                         </h4>
                       )
@@ -287,7 +287,7 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
                               <li key={iIdx}>
                                 {parts.map((p, pIdx) =>
                                   p.startsWith("**") && p.endsWith("**") ? (
-                                    <strong key={pIdx} className="font-semibold text-[var(--color-primary)]">
+                                    <strong key={pIdx} className="font-semibold text-[var(--color-text-primary)]">
                                       {p.slice(2, -2)}
                                     </strong>
                                   ) : (
@@ -311,7 +311,7 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
                               <li key={iIdx}>
                                 {parts.map((p, pIdx) =>
                                   p.startsWith("**") && p.endsWith("**") ? (
-                                    <strong key={pIdx} className="font-semibold text-[var(--color-primary)]">
+                                    <strong key={pIdx} className="font-semibold text-[var(--color-text-primary)]">
                                       {p.slice(2, -2)}
                                     </strong>
                                   ) : (
@@ -355,10 +355,10 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
                   <button
                     type="button"
                     onClick={() => setExpandedTraces((prev) => ({ ...prev, [idx]: !prev[idx] }))}
-                    className="flex items-center gap-1.5 text-[11px] font-mono text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] cursor-pointer"
+                    className="flex items-center gap-1.5 text-[11px] font-mono text-[var(--color-text-secondary)] hover:text-[var(--color-link)] cursor-pointer"
                   >
                     <span>{isExpanded ? "Hide Execution Trace" : "View Execution Trace"}</span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--color-surface-secondary)] text-[var(--color-primary)] border border-[var(--color-border)] font-semibold">
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--color-surface-secondary)] text-[var(--color-text-primary)] border border-[var(--color-border)] font-semibold">
                       {trace.status || "completed"}
                     </span>
                     {isExpanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
@@ -451,7 +451,7 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
                   <button
                     key={fIdx}
                     onClick={() => handleSend(fu)}
-                    className="flex items-center gap-1 text-[10px] px-2.5 py-1 rounded-full bg-[var(--color-surface)] hover:bg-[var(--color-surface-secondary)] text-[var(--color-text-primary)] hover:text-[var(--color-primary)] transition-colors border border-[var(--color-border)] cursor-pointer shadow-xs"
+                    className="flex items-center gap-1 text-[10px] px-2.5 py-1 rounded-full bg-[var(--color-surface)] hover:bg-[var(--color-surface-secondary)] text-[var(--color-text-primary)] hover:text-[var(--color-link)] transition-colors border border-[var(--color-border)] cursor-pointer shadow-xs"
                   >
                     <span>{fu}</span>
                     <ArrowRight className="h-2.5 w-2.5 opacity-60" />

@@ -70,7 +70,7 @@ export function ResumeUploader({ onUploadSuccess, isUploading }) {
           </div>
         ) : (
           <div className="flex flex-col items-center space-y-3">
-            <div className="h-12 w-12 rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-primary)] shadow-xs">
+            <div className="h-12 w-12 rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-primary)] shadow-xs">
               <UploadCloud className="h-6 w-6" />
             </div>
             <div>

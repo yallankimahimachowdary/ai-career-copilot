@@ -163,7 +163,7 @@ export function LoginPage() {
             variant="secondary"
             onClick={handleDemoLogin}
             disabled={isSubmitting}
-            className="w-full min-h-[42px] border border-[var(--color-border)] bg-[var(--color-surface-secondary)] hover:bg-[var(--color-surface)] text-[var(--color-primary)] text-xs font-semibold rounded-xl transition-colors"
+            className="w-full min-h-[42px] border border-[var(--color-border)] bg-[var(--color-surface-secondary)] hover:bg-[var(--color-surface)] text-[var(--color-text-primary)] text-xs font-semibold rounded-xl transition-colors"
           >
             <Sparkles className="h-3.5 w-3.5 mr-1.5 text-[var(--color-primary)]" />
             Try Pre-seeded Demo Credentials

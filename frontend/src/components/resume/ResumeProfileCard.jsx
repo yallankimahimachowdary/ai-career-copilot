@@ -134,7 +134,7 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
                 {contact.email && (
                   <a
                     href={`mailto:${contact.email}`}
-                    className="flex items-center gap-1.5 hover:text-[var(--color-primary)] transition-colors"
+                    className="flex items-center gap-1.5 hover:text-[var(--color-link)] transition-colors"
                   >
                     <Mail className="h-3.5 w-3.5 text-[var(--color-primary)]" />
                     <span>{contact.email}</span>
@@ -195,7 +195,7 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
             {/* Quick Metrics */}
             <div className="flex sm:flex-col gap-2 shrink-0">
               <div className="rounded-xl bg-[var(--color-surface-secondary)] p-3 border border-[var(--color-border)] text-center min-w-[110px] shadow-xs">
-                <div className="text-xl font-bold text-[var(--color-primary)] tabular-nums">
+                <div className="text-xl font-bold text-[var(--color-text-primary)] tabular-nums">
                   {extractedSkills.length + manualSkills.length}
                 </div>
                 <div className="text-[11px] text-[var(--color-text-muted)] uppercase tracking-wider">Total Skills</div>
@@ -221,7 +221,7 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
                       Candidate Edited
                     </Badge>
                   ) : (
-                    <Badge variant="outline" className="text-[10px] bg-[var(--color-surface-secondary)] text-[var(--color-primary)] border-[var(--color-border)]">
+                    <Badge variant="outline" className="text-[10px] bg-[var(--color-surface-secondary)] text-[var(--color-text-primary)] border-[var(--color-border)]">
                       <Sparkles className="h-3 w-3 mr-1" />
                       AI Extracted
                     </Badge>
@@ -233,7 +233,7 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
                     setCustomSummary(currentSummary)
                     setIsEditingSummary(!isEditingSummary)
                   }}
-                  className="text-xs text-[var(--color-primary)] hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-xs text-[var(--color-link)] hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <Edit3 className="h-3 w-3" />
                   <span>{isEditingSummary ? "Cancel" : "Edit"}</span>
@@ -287,7 +287,7 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
                 onChange={(e) => setNewSkillText(e.target.value)}
                 className="h-8 text-xs max-w-[160px] sm:max-w-[200px]"
               />
-              <Button type="submit" size="sm" variant="secondary" className="h-8 text-xs text-[var(--color-primary)]">
+              <Button type="submit" size="sm" variant="secondary" className="h-8 text-xs text-[var(--color-text-primary)]">
                 <Plus className="h-3.5 w-3.5 mr-1" />
                 Add
               </Button>
@@ -301,7 +301,7 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
               <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
                 AI-Extracted Skills ({extractedSkills.length})
               </span>
-              <span className="text-[10px] bg-[var(--color-surface-secondary)] text-[var(--color-primary)] px-2 py-0.5 rounded font-mono font-medium border border-[var(--color-border)]">
+              <span className="text-[10px] bg-[var(--color-surface-secondary)] text-[var(--color-accent-text)] px-2 py-0.5 rounded font-mono font-medium border border-[var(--color-border)]">
                 Verified by Parser Agent
               </span>
             </div>
@@ -312,7 +312,7 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
           {manualSkills.length > 0 && (
             <div className="space-y-2 pt-3 border-t border-[var(--color-border)]">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)]">
                   Manually Added by Candidate ({manualSkills.length})
                 </span>
                 <span className="text-[10px] bg-[var(--color-surface-secondary)] text-[var(--color-warning)] px-2 py-0.5 rounded font-mono font-medium border border-[var(--color-border)]">
@@ -323,7 +323,7 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
                 {manualSkills.map((skill, idx) => (
                   <span
                     key={idx}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[var(--color-surface-secondary)] text-[var(--color-primary)] border border-[var(--color-border)]"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[var(--color-surface-secondary)] text-[var(--color-text-primary)] border border-[var(--color-border)]"
                   >
                     <span>{skill}</span>
                     <button
@@ -358,7 +358,7 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <div>
                     <h4 className="text-base font-semibold text-[var(--color-text-primary)]">{exp.title}</h4>
-                    <p className="text-sm text-[var(--color-primary)] font-medium">{exp.company}</p>
+                    <p className="text-sm text-[var(--color-text-primary)] font-medium">{exp.company}</p>
                   </div>
                   <div className="text-xs text-[var(--color-text-secondary)] font-mono">
                     {exp.start_date || "N/A"} — {exp.is_current ? "Present" : exp.end_date || "N/A"}
@@ -436,7 +436,7 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
                         href={proj.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs text-[var(--color-primary)] hover:underline flex items-center gap-1"
+                        className="text-xs text-[var(--color-link)] hover:underline flex items-center gap-1"
                       >
                         <span>Repo</span>
                         <Globe className="h-3 w-3" />

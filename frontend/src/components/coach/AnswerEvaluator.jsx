@@ -37,7 +37,7 @@ export function AnswerEvaluator({ evaluation }) {
       <CardHeader className="pb-3 border-b border-[var(--color-border)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-[var(--color-surface-secondary)] text-[var(--color-primary)] border border-[var(--color-border)] flex items-center justify-center font-bold text-lg font-mono">
+            <div className="h-10 w-10 rounded-xl bg-[var(--color-surface-secondary)] text-[var(--color-text-primary)] border border-[var(--color-border)] flex items-center justify-center font-bold text-lg font-mono">
               {score.toFixed(1)}
             </div>
             <div>
@@ -71,7 +71,7 @@ export function AnswerEvaluator({ evaluation }) {
                   <div key={dim} className="space-y-1">
                     <div className="flex justify-between text-xs font-medium">
                       <span className="text-[var(--color-text-secondary)] capitalize">{dim.replace(/_/g, " ")}</span>
-                      <span className="font-mono text-[var(--color-primary)] font-bold">{val.toFixed(1)} / 10</span>
+                      <span className="font-mono text-[var(--color-text-primary)] font-bold">{val.toFixed(1)} / 10</span>
                     </div>
                     <Progress value={val} max={10} indicatorClassName="bg-[var(--color-primary)]" />
                   </div>
@@ -119,7 +119,7 @@ export function AnswerEvaluator({ evaluation }) {
         {/* Improved Model Answer */}
         {improved_answer && (
           <div className="p-4 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-border)] space-y-2">
-            <h4 className="text-xs font-semibold text-[var(--color-primary)] flex items-center gap-1.5">
+            <h4 className="text-xs font-semibold text-[var(--color-text-primary)] flex items-center gap-1.5">
               <Sparkles className="h-3.5 w-3.5 text-[var(--color-primary)]" />
               How to Elevate This Answer (Model Response):
             </h4>

@@ -12,7 +12,7 @@ export function PageContainer({ title, subtitle, badge, action, children }) {
                 {title}
               </h1>
               {badge && (
-                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--color-surface-secondary)] text-[var(--color-primary)] border border-[var(--color-border)]">
+                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--color-surface-secondary)] text-[var(--color-accent-text)] border border-[var(--color-border)]">
                   {badge}
                 </span>
               )}

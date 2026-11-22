@@ -105,12 +105,11 @@ export function DashboardPage({ activeResume, onSelectDemoResume, onSelectJobFor
     >
       <div className="space-y-8">
         {/* Welcome & Overview Banner */}
-        <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8 shadow-[var(--shadow-card)] relative overflow-hidden">
-          <div className="absolute right-0 top-0 h-full w-1/3 bg-gradient-to-l from-[var(--color-surface-lavender)]/50 to-transparent pointer-events-none hidden md:block" />
+        <div className="rounded-2xl border border-[var(--color-border-strong)] bg-gradient-to-r from-[var(--color-surface-lavender)] to-[var(--color-surface)] p-6 sm:p-8 shadow-[var(--shadow-card)] relative overflow-hidden">
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]">
-                <Sparkles className="h-4 w-4 text-[var(--color-primary)]" />
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[color-mix(in_srgb,var(--color-accent)_35%,transparent)] dark:bg-[color-mix(in_srgb,var(--color-accent)_18%,transparent)] text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-text)] border border-[var(--color-border)]">
+                <Sparkles className="h-3.5 w-3.5 text-[var(--color-accent-text)]" />
                 <span>Personalized Career Co-Pilot</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--color-text-primary)]">
@@ -134,7 +133,7 @@ export function DashboardPage({ activeResume, onSelectDemoResume, onSelectJobFor
                 <Button
                   variant="secondary"
                   onClick={onSelectDemoResume}
-                  className="border border-[var(--color-border)] bg-[var(--color-surface-secondary)] text-[var(--color-primary)] hover:bg-[var(--color-surface)] text-xs font-semibold px-4 py-2.5 rounded-xl"
+                  className="text-xs font-semibold px-4 py-2.5 rounded-xl"
                 >
                   <Sparkles className="h-3.5 w-3.5 mr-1.5" />
                   Explore Demo Profile
@@ -145,36 +144,56 @@ export function DashboardPage({ activeResume, onSelectDemoResume, onSelectJobFor
 
           {/* Quick Metrics Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-[var(--color-border)]">
-            <div className="space-y-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-                Active Resume
-              </span>
-              <div className="font-bold text-sm sm:text-base text-[var(--color-text-primary)] truncate">
-                {activeResume?.candidate_name || activeResume?.filename || "None Loaded"}
+            <div className="flex items-start gap-2.5">
+              <div className="h-7 w-7 rounded-lg bg-[color-mix(in_srgb,var(--color-accent)_35%,transparent)] dark:bg-[color-mix(in_srgb,var(--color-accent)_18%,transparent)] text-[var(--color-accent-text)] flex items-center justify-center shrink-0 mt-0.5">
+                <FileText className="h-3.5 w-3.5 text-[var(--color-accent-text)]" />
+              </div>
+              <div className="space-y-1 min-w-0">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                  Active Resume
+                </span>
+                <div className="font-bold text-sm sm:text-base text-[var(--color-text-primary)] truncate">
+                  {activeResume?.candidate_name || activeResume?.filename || "None Loaded"}
+                </div>
               </div>
             </div>
-            <div className="space-y-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-                Identified Skills
-              </span>
-              <div className="font-bold text-sm sm:text-base text-[var(--color-primary)] tabular-nums">
-                {skillsCount > 0 ? `${skillsCount} skills` : "—"}
+            <div className="flex items-start gap-2.5">
+              <div className="h-7 w-7 rounded-lg bg-[color-mix(in_srgb,var(--color-accent)_35%,transparent)] dark:bg-[color-mix(in_srgb,var(--color-accent)_18%,transparent)] text-[var(--color-accent-text)] flex items-center justify-center shrink-0 mt-0.5">
+                <Sparkles className="h-3.5 w-3.5 text-[var(--color-accent-text)]" />
+              </div>
+              <div className="space-y-1 min-w-0">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                  Identified Skills
+                </span>
+                <div className="font-bold text-sm sm:text-base text-[var(--color-text-primary)] tabular-nums">
+                  {skillsCount > 0 ? `${skillsCount} skills` : "—"}
+                </div>
               </div>
             </div>
-            <div className="space-y-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-                Top Match Fit
-              </span>
-              <div className="font-bold text-sm sm:text-base text-[var(--color-success)] tabular-nums">
-                {highestScore !== null ? `${highestScore}%` : "—"}
+            <div className="flex items-start gap-2.5">
+              <div className="h-7 w-7 rounded-lg bg-[color-mix(in_srgb,var(--color-accent)_35%,transparent)] dark:bg-[color-mix(in_srgb,var(--color-accent)_18%,transparent)] text-[var(--color-accent-text)] flex items-center justify-center shrink-0 mt-0.5">
+                <Briefcase className="h-3.5 w-3.5 text-[var(--color-accent-text)]" />
+              </div>
+              <div className="space-y-1 min-w-0">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                  Top Match Fit
+                </span>
+                <div className="font-bold text-sm sm:text-base text-[var(--color-text-primary)] tabular-nums">
+                  {highestScore !== null ? `${highestScore}%` : "—"}
+                </div>
               </div>
             </div>
-            <div className="space-y-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-                Indexed Market Jobs
-              </span>
-              <div className="font-bold text-sm sm:text-base text-[var(--color-text-primary)] tabular-nums">
-                {jobStats.total > 0 ? `${jobStats.total.toLocaleString()} postings` : "Indexing..."}
+            <div className="flex items-start gap-2.5">
+              <div className="h-7 w-7 rounded-lg bg-[color-mix(in_srgb,var(--color-accent)_35%,transparent)] dark:bg-[color-mix(in_srgb,var(--color-accent)_18%,transparent)] text-[var(--color-accent-text)] flex items-center justify-center shrink-0 mt-0.5">
+                <TrendingUp className="h-3.5 w-3.5 text-[var(--color-accent-text)]" />
+              </div>
+              <div className="space-y-1 min-w-0">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                  Indexed Market Jobs
+                </span>
+                <div className="font-bold text-sm sm:text-base text-[var(--color-text-primary)] tabular-nums">
+                  {jobStats.total > 0 ? `${jobStats.total.toLocaleString()} postings` : "Indexing..."}
+                </div>
               </div>
             </div>
           </div>
@@ -203,7 +222,7 @@ export function DashboardPage({ activeResume, onSelectDemoResume, onSelectJobFor
                     <span className="text-[10px] font-mono font-medium text-[var(--agent-parser)] bg-[var(--agent-parser-bg)] border border-[var(--color-border)] px-2 py-0.5 rounded">
                       Parser Agent
                     </span>
-                    <h3 className="text-base font-bold text-[var(--color-text-primary)] mt-1.5 group-hover:text-[var(--color-primary)] transition-colors">
+                    <h3 className="text-base font-bold text-[var(--color-text-primary)] mt-1.5 group-hover:text-[var(--color-link)] transition-colors">
                       Resume & Profile
                     </h3>
                   </div>
@@ -232,7 +251,7 @@ export function DashboardPage({ activeResume, onSelectDemoResume, onSelectJobFor
                     <span className="text-[10px] font-mono font-medium text-[var(--agent-matcher)] bg-[var(--agent-matcher-bg)] border border-[var(--color-border)] px-2 py-0.5 rounded">
                       Matcher Agent
                     </span>
-                    <h3 className="text-base font-bold text-[var(--color-text-primary)] mt-1.5 group-hover:text-[var(--color-primary)] transition-colors">
+                    <h3 className="text-base font-bold text-[var(--color-text-primary)] mt-1.5 group-hover:text-[var(--color-link)] transition-colors">
                       Job Matches & XAI
                     </h3>
                   </div>
@@ -261,7 +280,7 @@ export function DashboardPage({ activeResume, onSelectDemoResume, onSelectJobFor
                     <span className="text-[10px] font-mono font-medium text-[var(--agent-coach)] bg-[var(--agent-coach-bg)] border border-[var(--color-border)] px-2 py-0.5 rounded">
                       Coach Agent
                     </span>
-                    <h3 className="text-base font-bold text-[var(--color-text-primary)] mt-1.5 group-hover:text-[var(--color-primary)] transition-colors">
+                    <h3 className="text-base font-bold text-[var(--color-text-primary)] mt-1.5 group-hover:text-[var(--color-link)] transition-colors">
                       Interview Coach
                     </h3>
                   </div>
@@ -290,7 +309,7 @@ export function DashboardPage({ activeResume, onSelectDemoResume, onSelectJobFor
                     <span className="text-[10px] font-mono font-medium text-[var(--agent-market)] bg-[var(--agent-market-bg)] border border-[var(--color-border)] px-2 py-0.5 rounded">
                       Market Agent
                     </span>
-                    <h3 className="text-base font-bold text-[var(--color-text-primary)] mt-1.5 group-hover:text-[var(--color-primary)] transition-colors">
+                    <h3 className="text-base font-bold text-[var(--color-text-primary)] mt-1.5 group-hover:text-[var(--color-link)] transition-colors">
                       Market & Freshness
                     </h3>
                   </div>
@@ -316,7 +335,9 @@ export function DashboardPage({ activeResume, onSelectDemoResume, onSelectJobFor
           <div className="lg:col-span-7 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold text-[var(--color-text-primary)] flex items-center gap-2">
-                <Briefcase className="h-4 w-4 text-[var(--color-primary)]" />
+                <span className="h-6 w-6 rounded-md bg-[color-mix(in_srgb,var(--color-accent)_35%,transparent)] dark:bg-[color-mix(in_srgb,var(--color-accent)_18%,transparent)] text-[var(--color-accent-text)] flex items-center justify-center">
+                  <Briefcase className="h-3.5 w-3.5" />
+                </span>
                 Top Recommended Matches
               </h2>
               {topMatches.length > 0 && (
@@ -358,7 +379,7 @@ export function DashboardPage({ activeResume, onSelectDemoResume, onSelectJobFor
 
                       <div className="flex items-center gap-4 shrink-0">
                         <div className="text-right">
-                          <div className="text-base font-bold text-[var(--color-primary)] font-mono tabular-nums">{score}%</div>
+                          <div className="text-base font-bold text-[var(--color-text-primary)] font-mono tabular-nums">{score}%</div>
                           <span className="text-[10px] text-[var(--color-text-muted)]">Fit Score</span>
                         </div>
                         <Button
@@ -400,7 +421,9 @@ export function DashboardPage({ activeResume, onSelectDemoResume, onSelectJobFor
           {/* Ingestion & Integrity Panel (5 cols) */}
           <div className="lg:col-span-5 space-y-4">
             <h2 className="text-base font-bold text-[var(--color-text-primary)] flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-[var(--color-primary)]" />
+              <span className="h-6 w-6 rounded-md bg-[color-mix(in_srgb,var(--color-accent)_35%,transparent)] dark:bg-[color-mix(in_srgb,var(--color-accent)_18%,transparent)] text-[var(--color-accent-text)] flex items-center justify-center">
+                <ShieldCheck className="h-3.5 w-3.5" />
+              </span>
               Data Freshness & Integrity
             </h2>
 

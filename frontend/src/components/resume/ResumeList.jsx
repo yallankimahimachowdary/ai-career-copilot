@@ -50,7 +50,7 @@ export function ResumeList({ resumes = [], activeResumeId, onSelect, onDelete })
                     {formatDate(resume.created_at)}
                   </span>
                   <span>•</span>
-                  <span className="text-[var(--color-primary)] font-mono font-medium">
+                  <span className="text-[var(--color-text-primary)] font-mono font-medium">
                     {resume.skills_count || resume.parsed_data?.skills?.length || 0} skills
                   </span>
                 </div>

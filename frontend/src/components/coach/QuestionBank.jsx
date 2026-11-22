@@ -45,7 +45,7 @@ export function QuestionBank({ questionBank, onPracticeQuestion }) {
         <CardContent className="p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="p-1.5 rounded-lg bg-[var(--color-surface-secondary)] text-[var(--color-primary)]">
+              <span className="p-1.5 rounded-lg bg-[var(--color-surface-secondary)] text-[var(--color-text-primary)]">
                 <Icon className="h-4 w-4" />
               </span>
               <span className="font-mono text-xs font-bold text-[var(--color-text-secondary)]">{q.id || `Q-${index + 1}`}</span>
@@ -77,7 +77,7 @@ export function QuestionBank({ questionBank, onPracticeQuestion }) {
               variant="secondary"
               size="sm"
               onClick={() => onPracticeQuestion && onPracticeQuestion(q)}
-              className="text-xs bg-[var(--color-surface-secondary)] hover:bg-[var(--color-primary)] hover:text-[var(--color-text-inverse)] text-[var(--color-primary)] border border-[var(--color-border)]"
+              className="text-xs bg-[var(--color-surface-secondary)] hover:bg-[var(--color-primary)] hover:text-[var(--color-text-inverse)] text-[var(--color-text-primary)] border border-[var(--color-border)]"
             >
               <PlayCircle className="h-3.5 w-3.5 mr-1" />
               Practice in Terminal
@@ -104,7 +104,7 @@ export function QuestionBank({ questionBank, onPracticeQuestion }) {
               <button
                 type="button"
                 onClick={() => toggleAnswer(q.id)}
-                className="flex items-center gap-1.5 text-xs text-[var(--color-primary)] hover:text-[var(--color-primary-hover)] font-medium cursor-pointer"
+                className="flex items-center gap-1.5 text-xs text-[var(--color-link)] hover:text-[var(--color-primary-hover)] font-medium cursor-pointer"
               >
                 <span>{isExpanded ? "Hide Model Response" : "Show Model Response & Rubrics"}</span>
                 {isExpanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
@@ -184,7 +184,7 @@ export function QuestionBank({ questionBank, onPracticeQuestion }) {
       {tips.length > 0 && (
         <Card className="border-[var(--color-border)] bg-[var(--color-surface-secondary)]">
           <CardHeader>
-            <CardTitle className="text-sm flex items-center gap-2 text-[var(--color-primary)]">
+            <CardTitle className="text-sm flex items-center gap-2 text-[var(--color-text-primary)]">
               <Lightbulb className="h-4 w-4 text-[var(--color-primary)]" />
               Strategic Interview Execution Tips
             </CardTitle>
@@ -193,7 +193,7 @@ export function QuestionBank({ questionBank, onPracticeQuestion }) {
             <ul className="space-y-2 text-xs text-[var(--color-text-primary)]">
               {tips.map((tip, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <span className="text-[var(--color-primary)] font-bold">•</span>
+                  <span className="text-[var(--color-text-secondary)] font-bold">•</span>
                   <span>{tip}</span>
                 </li>
               ))}

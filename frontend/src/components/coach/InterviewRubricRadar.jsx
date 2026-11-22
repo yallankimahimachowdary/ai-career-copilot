@@ -26,7 +26,7 @@ export function InterviewRubricRadar({ rubricBreakdown, rubric }) {
       return (
         <div className="p-2.5 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)] shadow-[var(--shadow-card)] text-xs">
           <div className="font-semibold text-[var(--color-text-primary)]">{data.dimension}</div>
-          <div className="text-[var(--color-primary)] font-mono font-bold">
+          <div className="text-[var(--color-text-primary)] font-mono font-bold">
             Score: {data.score} / {data.fullMark}
           </div>
         </div>
@@ -103,7 +103,7 @@ export function InterviewRubricRadar({ rubricBreakdown, rubric }) {
                   <td className="p-2.5 text-[var(--color-text-primary)] font-medium capitalize">
                     {dim.replace(/_/g, " ")}
                   </td>
-                  <td className="p-2.5 font-mono font-bold text-[var(--color-primary)] text-right">
+                  <td className="p-2.5 font-mono font-bold text-[var(--color-text-primary)] text-right">
                     {typeof val === "number" ? val.toFixed(1) : val}
                   </td>
                   <td className="p-2.5 font-mono text-[var(--color-text-secondary)] text-right">10.0</td>

@@ -91,7 +91,7 @@ export function RoleOverview({ overview }) {
             <span className="text-xs font-semibold text-[var(--color-text-secondary)] uppercase tracking-wider">
               Median Salary
             </span>
-            <div className="text-2xl font-bold text-[var(--color-primary)] font-mono">
+            <div className="text-2xl font-bold text-[var(--color-text-primary)] font-mono">
               {formatCurrency(salary_band?.median_annual)}
             </div>
             <p className="text-[11px] text-[var(--color-text-secondary)]">Annual Total Compensation Floor</p>
@@ -196,7 +196,7 @@ export function RoleOverview({ overview }) {
       {narrative && (
         <Card className="border-[var(--color-border)] bg-[var(--color-surface-secondary)]">
           <CardContent className="p-5 space-y-2 text-xs text-[var(--color-text-primary)] leading-relaxed">
-            <h4 className="font-semibold text-[var(--color-primary)]">Labor Market Synthesis:</h4>
+            <h4 className="font-semibold text-[var(--color-text-primary)]">Labor Market Synthesis:</h4>
             <p>{narrative}</p>
             {data_quality_note && (
               <p className="text-[11px] text-[var(--color-text-secondary)] pt-1 font-mono">{data_quality_note}</p>
