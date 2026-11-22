@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react"
 import { Routes, Route, Navigate, useNavigate } from "react-router-dom"
+import { ThemeProvider } from "@/context/ThemeContext"
 import { AuthProvider } from "@/context/AuthContext"
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute"
 import { LoginPage } from "@/pages/LoginPage"
@@ -71,7 +72,7 @@ function AuthenticatedApp() {
   }
 
   return (
-    <div className="flex flex-col h-screen bg-[#FAF7F3] text-[#3A3A52] overflow-hidden font-sans">
+    <div className="flex flex-col h-screen bg-[var(--color-background)] text-[var(--color-text-primary)] overflow-hidden font-sans">
       {/* Persistent Demo Mode Banner */}
       {IS_DEMO_MODE && (
         <div
@@ -184,20 +185,22 @@ function AuthenticatedApp() {
 
 export function App() {
   return (
-    <AuthProvider>
-      <Routes>
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route
-          path="/*"
-          element={
-            <ProtectedRoute>
-              <AuthenticatedApp />
-            </ProtectedRoute>
-          }
-        />
-      </Routes>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route
+            path="/*"
+            element={
+              <ProtectedRoute>
+                <AuthenticatedApp />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </AuthProvider>
+    </ThemeProvider>
   )
 }
 

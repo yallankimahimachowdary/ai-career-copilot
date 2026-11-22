@@ -1,0 +1,148 @@
+/* AI Career Copilot: Centralized Theme Tokens
+   Direction: Premium Editorial SaaS (Blue Identity, Light + Dark Mode) */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Core */
+  --color-primary: #50698D; /* UCLA Blue: primary buttons, active states */
+  --color-primary-hover: #435A7A;
+  --color-primary-active: #384C69;
+  --color-link: #3F6A9E;
+  --color-navy: #102B53; /* Space Cadet: headings, brand */
+
+  /* Surfaces */
+  --color-background: #F6F8FC;
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #EDF1F8;
+  --color-surface-lavender: #EFE6F2;
+
+  /* Text */
+  --color-text-primary: #102B53;
+  --color-text-secondary: #4A5C78;
+  --color-text-muted: #5B6B84; /* Minimum allowed for small text */
+  --color-text-inverse: #FFFFFF;
+
+  /* Borders and shadow */
+  --color-border: #DCE3EE;
+  --color-border-strong: #C5D0E0;
+  --shadow-card: 0 1px 2px rgba(16, 43, 83, 0.06), 0 4px 12px rgba(16, 43, 83, 0.06);
+  --shadow-raised: 0 2px 4px rgba(16, 43, 83, 0.08), 0 10px 24px rgba(16, 43, 83, 0.10);
+
+  /* Accents / chart fills (not for text) */
+  --color-lavender: #CEB5D4;
+  --color-azure: #4E7AB1;
+  --color-sky: #7D9FC0;
+
+  /* Status */
+  --color-success: #1F7A5A;
+  --color-warning: #95601A;
+  --color-error: #B03A48;
+  --color-info: #3F6A9E;
+
+  /* Agents: accent / background */
+  --agent-parser: #102B53;
+  --agent-parser-bg: #E6EBF3;
+  --agent-matcher: #3F6A9E;
+  --agent-matcher-bg: #E6EEF8;
+  --agent-coach: #7A5C8A;
+  --agent-coach-bg: #F1E9F4;
+  --agent-market: #276F72;
+  --agent-market-bg: #E4F1F0;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core */
+  --color-primary: #4E6C94; /* Button fill; white text = 5.4:1 */
+  --color-primary-hover: #435F85;
+  --color-primary-active: #384F70;
+  --color-link: #8FB0DB;
+  --color-navy: #0B1626;
+
+  /* Surfaces */
+  --color-background: #0B1626;
+  --color-surface: #111F33;
+  --color-surface-secondary: #182A44;
+  --color-surface-lavender: #251F3A;
+
+  /* Text */
+  --color-text-primary: #E8EEF7;
+  --color-text-secondary: #A9B8CE;
+  --color-text-muted: #8FA0BA;
+  --color-text-inverse: #FFFFFF;
+
+  /* Borders and shadow */
+  --color-border: #243B5A;
+  --color-border-strong: #33506F;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-raised: 0 2px 4px rgba(0, 0, 0, 0.40), 0 10px 24px rgba(0, 0, 0, 0.35);
+
+  /* Accents / chart fills */
+  --color-lavender: #8E78A8;
+  --color-azure: #6F9AD0;
+  --color-sky: #7D9FC0;
+
+  /* Status */
+  --color-success: #4FC39A;
+  --color-warning: #E0A24F;
+  --color-error: #F07A87;
+  --color-info: #7FA8DE;
+
+  /* Agents: accent / background */
+  --agent-parser: #9DB4D8;
+  --agent-parser-bg: #172640;
+  --agent-matcher: #7FA8DE;
+  --agent-matcher-bg: #16273F;
+  --agent-coach: #C4A6D6;
+  --agent-coach-bg: #261F3A;
+  --agent-market: #5FC2C4;
+  --agent-market-bg: #142E36;
+}
+
+/* Smooth transition for theme switching (150ms) */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transitioning,
+  html.theme-transitioning *,
+  html.theme-transitioning *::before,
+  html.theme-transitioning *::after {
+    transition: none !important;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+/* Text Selection */
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
