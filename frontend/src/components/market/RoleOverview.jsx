@@ -142,7 +142,7 @@ export function RoleOverview({ overview }) {
               </div>
               <div className="h-2 w-full bg-[var(--color-surface-secondary)] rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[var(--color-primary-light)] rounded-full"
+                  className="h-full bg-[var(--color-azure)] rounded-full"
                   style={{ width: `${(contract / (total_postings || 1)) * 100}%` }}
                 />
               </div>

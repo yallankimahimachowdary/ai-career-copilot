@@ -82,9 +82,9 @@ export function RolePathwayViewer({ activeResume, defaultRole = "Software Engine
 
       {/* Error State */}
       {error && (
-        <div className="flex items-center justify-between p-4 rounded-xl bg-[var(--color-danger)]/10 border border-[var(--color-danger)]/30 text-sm text-[var(--color-danger)]">
+        <div className="flex items-center justify-between p-4 rounded-xl bg-[var(--color-error)]/10 border border-[var(--color-error)]/30 text-sm text-[var(--color-error)]">
           <div className="flex items-center gap-3">
-            <AlertCircle className="h-5 w-5 shrink-0 text-[var(--color-danger)]" />
+            <AlertCircle className="h-5 w-5 shrink-0 text-[var(--color-error)]" />
             <div>
               <span className="font-semibold">Knowledge Graph Query Error: </span>
               <span>{error}</span>
@@ -93,7 +93,7 @@ export function RolePathwayViewer({ activeResume, defaultRole = "Software Engine
           <Button
             size="sm"
             variant="outline"
-            className="border-[var(--color-danger)]/30 text-[var(--color-danger)] hover:bg-[var(--color-danger)]/10 shrink-0"
+            className="border-[var(--color-error)]/30 text-[var(--color-error)] hover:bg-[var(--color-error)]/10 shrink-0"
             onClick={() => fetchPathway(roleInput)}
           >
             <RefreshCw className="h-3 w-3 mr-1" />
@@ -222,11 +222,11 @@ export function RolePathwayViewer({ activeResume, defaultRole = "Software Engine
                       )}
 
                       {path.missing_skills && path.missing_skills.length > 0 ? (
-                        <div className="p-3 rounded-lg bg-[var(--color-danger)]/10 border border-[var(--color-danger)]/30 space-y-1.5">
-                          <span className="text-[11px] font-semibold text-[var(--color-danger)] block">Bridge Skills Needed:</span>
+                        <div className="p-3 rounded-lg bg-[var(--color-error)]/10 border border-[var(--color-error)]/30 space-y-1.5">
+                          <span className="text-[11px] font-semibold text-[var(--color-error)] block">Bridge Skills Needed:</span>
                           <div className="flex flex-wrap gap-1">
                             {path.missing_skills.map((sk, sIdx) => (
-                              <span key={sIdx} className="text-[10px] px-2 py-0.5 rounded bg-[var(--color-surface)] text-[var(--color-danger)] border border-[var(--color-danger)]/30 font-medium">
+                              <span key={sIdx} className="text-[10px] px-2 py-0.5 rounded bg-[var(--color-surface)] text-[var(--color-error)] border border-[var(--color-error)]/30 font-medium">
                                 {sk}
                               </span>
                             ))}

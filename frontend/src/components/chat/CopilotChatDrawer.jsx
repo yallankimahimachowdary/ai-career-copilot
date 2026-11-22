@@ -129,7 +129,7 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
       <button
         onClick={onToggle}
         aria-label="Open AI Career Copilot Assistant"
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-text-inverse)] shadow-[var(--shadow-raised)] transition-all duration-200 group cursor-pointer"
+        className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-text-inverse)] shadow-[var(--shadow-raised)] transition-all duration-200 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-link)]"
       >
         <Bot className="h-5 w-5 text-[var(--color-text-inverse)] animate-bounce" />
         <span className="text-xs font-semibold tracking-wide">Ask Career Copilot</span>
@@ -160,7 +160,7 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
         <button
           onClick={onToggle}
           aria-label="Close Assistant"
-          className="p-1.5 rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
+          className="p-1.5 rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-link)]"
         >
           <X className="h-4 w-4" />
         </button>

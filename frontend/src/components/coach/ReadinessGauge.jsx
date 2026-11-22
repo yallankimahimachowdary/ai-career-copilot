@@ -6,9 +6,9 @@ export function ReadinessGauge({ score = 0, size = 100, strokeWidth = 8 }) {
 
   const getColor = (s) => {
     if (s >= 80) return "var(--color-primary)" // Primary top score
-    if (s >= 65) return "var(--color-primary-light)" // Secondary blue solid
+    if (s >= 65) return "var(--color-azure)" // Secondary blue solid
     if (s >= 50) return "var(--color-warning)" // Amber warning
-    return "var(--color-danger)" // Danger red
+    return "var(--color-error)" // Error red
   }
 
   const getLabel = (s) => {

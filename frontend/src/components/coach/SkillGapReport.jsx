@@ -102,14 +102,14 @@ export function SkillGapReport({ report, activeResume }) {
 
       {/* Critical Gaps (Model-Generated Recommendations) */}
       {criticalGaps.length > 0 && (
-        <Card className="border-[var(--color-danger)]/30 bg-[var(--color-surface)]">
+        <Card className="border-[var(--color-error)]/30 bg-[var(--color-surface)]">
           <CardHeader>
             <div className="flex items-center justify-between">
-              <CardTitle className="text-base flex items-center gap-2 text-[var(--color-danger)]">
-                <AlertOctagon className="h-4 w-4 text-[var(--color-danger)]" />
+              <CardTitle className="text-base flex items-center gap-2 text-[var(--color-error)]">
+                <AlertOctagon className="h-4 w-4 text-[var(--color-error)]" />
                 Critical Must-Have Gaps ({criticalGaps.length})
               </CardTitle>
-              <Badge variant="outline" className="text-[10px] bg-[var(--color-danger)]/10 text-[var(--color-danger)] border-[var(--color-danger)]/30">
+              <Badge variant="outline" className="text-[10px] bg-[var(--color-error)]/10 text-[var(--color-error)] border-[var(--color-error)]/30">
                 <Sparkles className="h-3 w-3 mr-1" />
                 Model-Generated Recommendation
               </Badge>
@@ -119,7 +119,7 @@ export function SkillGapReport({ report, activeResume }) {
             {criticalGaps.map((gap, idx) => (
               <div
                 key={idx}
-                className="p-4 rounded-xl bg-[var(--color-danger)]/10 border border-[var(--color-danger)]/30 space-y-2"
+                className="p-4 rounded-xl bg-[var(--color-error)]/10 border border-[var(--color-error)]/30 space-y-2"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -130,18 +130,18 @@ export function SkillGapReport({ report, activeResume }) {
                   </div>
                   <span className="text-xs text-[var(--color-text-secondary)] font-mono">{gap.category}</span>
                 </div>
-                <p className="text-xs text-[var(--color-danger)] leading-relaxed flex items-start gap-2">
-                  <BookOpen className="h-3.5 w-3.5 text-[var(--color-danger)] shrink-0 mt-0.5" />
+                <p className="text-xs text-[var(--color-error)] leading-relaxed flex items-start gap-2">
+                  <BookOpen className="h-3.5 w-3.5 text-[var(--color-error)] shrink-0 mt-0.5" />
                   <span>{gap.recommendation}</span>
                 </p>
 
                 {gap.learning_resources && gap.learning_resources.length > 0 && (
-                  <div className="pt-2 border-t border-[var(--color-danger)]/20 space-y-1">
-                    <span className="text-[11px] font-semibold text-[var(--color-danger)] block">Curated Learning Resources:</span>
+                  <div className="pt-2 border-t border-[var(--color-error)]/20 space-y-1">
+                    <span className="text-[11px] font-semibold text-[var(--color-error)] block">Curated Learning Resources:</span>
                     <ul className="space-y-1 text-xs">
                       {gap.learning_resources.map((res, rIdx) => (
-                        <li key={rIdx} className="flex items-center gap-1.5 text-[var(--color-danger)]">
-                          <span className="text-[var(--color-danger)] font-bold">•</span>
+                        <li key={rIdx} className="flex items-center gap-1.5 text-[var(--color-error)]">
+                          <span className="text-[var(--color-error)] font-bold">•</span>
                           {res.url ? (
                             <a
                               href={res.url}

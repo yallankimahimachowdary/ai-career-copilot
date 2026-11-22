@@ -105,7 +105,7 @@ export function DemandHeatmap({ locations = [], hottestMarket, narrative }) {
                   {chartData.map((entry, index) => (
                     <Cell
                       key={`cell-${index}`}
-                      fill={index === 0 ? "var(--color-primary)" : index < 3 ? "var(--color-primary-light)" : "var(--color-navy)"}
+                      fill={index === 0 ? "var(--color-primary)" : index < 3 ? "var(--color-azure)" : "var(--color-navy)"}
                     />
                   ))}
                 </Bar>

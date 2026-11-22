@@ -78,9 +78,9 @@ function AuthenticatedApp() {
         <div
           role="status"
           aria-label="Demo Mode Alert"
-          className="bg-amber-500 text-stone-900 font-bold px-4 py-1.5 text-xs text-center border-b border-amber-600 shadow-xs flex items-center justify-center gap-2 shrink-0 z-50"
+          className="bg-[var(--color-warning)]/10 text-[var(--color-warning)] font-medium px-4 py-1.5 text-xs text-center border-b border-[var(--color-warning)]/40 shadow-xs flex items-center justify-center gap-2 shrink-0 z-50"
         >
-          <span className="uppercase tracking-wider px-1.5 py-0.5 bg-stone-900 text-amber-300 rounded text-[10px]">
+          <span className="uppercase tracking-wider px-1.5 py-0.5 bg-[var(--color-warning)]/20 text-[var(--color-warning)] border border-[var(--color-warning)]/40 rounded text-[10px] font-bold">
             DEMO MODE ACTIVE
           </span>
           <span>DEMO MODE: Using synthetic client-side data. Backend API calls are bypassed or simulated.</span>
@@ -92,12 +92,12 @@ function AuthenticatedApp() {
         <div
           role="alert"
           aria-label="Demo Load Error"
-          className="bg-rose-100 text-rose-900 border-b border-rose-300 px-4 py-2 text-xs flex items-center justify-between shrink-0 z-50"
+          className="bg-[var(--color-error)]/10 text-[var(--color-error)] border-b border-[var(--color-error)]/30 px-4 py-2 text-xs flex items-center justify-between shrink-0 z-50"
         >
           <span>{demoError}</span>
           <button
             onClick={() => setDemoError(null)}
-            className="text-xs font-bold underline hover:text-rose-950 ml-4 cursor-pointer"
+            className="text-xs font-bold underline hover:opacity-80 ml-4 cursor-pointer text-[var(--color-error)]"
           >
             Dismiss
           </button>

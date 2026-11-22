@@ -26,7 +26,7 @@ export function SalaryChart({ salaryBand, topPayingCompanies = [], narrative }) 
     { label: "Min Floor", value: salaryBand.min_annual, color: "var(--color-border)" },
     { label: "25th Pct", value: salaryBand.p25_annual, color: "var(--color-surface-secondary)" },
     { label: "Median (50th)", value: salaryBand.median_annual, color: "var(--color-primary)" },
-    { label: "75th Pct", value: salaryBand.p75_annual, color: "var(--color-primary-light)" },
+    { label: "75th Pct", value: salaryBand.p75_annual, color: "var(--color-azure)" },
     { label: "Top Ceiling", value: salaryBand.max_annual, color: "var(--color-navy)" },
   ]
 

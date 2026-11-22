@@ -111,8 +111,8 @@ export function JobFreshnessTracker() {
         )}
 
         {actionError && (
-          <div className="p-3 rounded-xl bg-[var(--color-danger)]/10 border border-[var(--color-danger)]/30 text-xs text-[var(--color-danger)] flex items-center gap-2">
-            <XCircle className="h-4 w-4 text-[var(--color-danger)] shrink-0" />
+          <div className="p-3 rounded-xl bg-[var(--color-error)]/10 border border-[var(--color-error)]/30 text-xs text-[var(--color-error)] flex items-center gap-2">
+            <XCircle className="h-4 w-4 text-[var(--color-error)] shrink-0" />
             <span>{actionError}</span>
           </div>
         )}
@@ -143,16 +143,16 @@ export function JobFreshnessTracker() {
             <p className="text-[10px] text-[var(--color-warning)]">&gt; 30 days without refresh</p>
           </div>
 
-          <div className="p-3 rounded-xl bg-[var(--color-danger)]/10 border border-[var(--color-danger)]/30 space-y-1">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-danger)]">
+          <div className="p-3 rounded-xl bg-[var(--color-error)]/10 border border-[var(--color-error)]/30 space-y-1">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-error)]">
               Expired Postings
             </span>
-            <div className="text-lg font-bold text-[var(--color-danger)] font-mono">
+            <div className="text-lg font-bold text-[var(--color-error)] font-mono">
               {freshnessSummary.expired_count !== undefined
                 ? freshnessSummary.expired_count.toLocaleString()
                 : "0"}
             </div>
-            <p className="text-[10px] text-[var(--color-danger)]">Excluded from recommendations</p>
+            <p className="text-[10px] text-[var(--color-error)]">Excluded from recommendations</p>
           </div>
 
           <div className="p-3 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-border)] space-y-1">
@@ -185,7 +185,7 @@ export function JobFreshnessTracker() {
                   lastRun.status === "completed"
                     ? "bg-[var(--color-success)]/10 text-[var(--color-success)] border-[var(--color-success)]/30"
                     : lastRun.status === "failed"
-                    ? "bg-[var(--color-danger)]/10 text-[var(--color-danger)] border-[var(--color-danger)]/30"
+                    ? "bg-[var(--color-error)]/10 text-[var(--color-error)] border-[var(--color-error)]/30"
                     : "bg-[var(--color-warning)]/10 text-[var(--color-warning)] border-[var(--color-warning)]/30"
                 }
               >
@@ -204,7 +204,7 @@ export function JobFreshnessTracker() {
             </div>
 
             {lastRun.error_message && (
-              <div className="p-2 rounded bg-[var(--color-danger)]/10 text-[var(--color-danger)] text-[11px] border border-[var(--color-danger)]/30">
+              <div className="p-2 rounded bg-[var(--color-error)]/10 text-[var(--color-error)] text-[11px] border border-[var(--color-error)]/30">
                 <strong>Ingestion Error ({lastRun.error_category}):</strong> {lastRun.error_message}
               </div>
             )}

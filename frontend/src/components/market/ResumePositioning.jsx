@@ -128,8 +128,8 @@ export function ResumePositioning({ positioning }) {
                               <CheckCircle className="h-3.5 w-3.5 text-[var(--color-success)]" /> Present
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-[var(--color-danger)] font-medium">
-                              <XCircle className="h-3.5 w-3.5 text-[var(--color-danger)]" /> Missing
+                            <span className="inline-flex items-center gap-1 text-[var(--color-error)] font-medium">
+                              <XCircle className="h-3.5 w-3.5 text-[var(--color-error)]" /> Missing
                             </span>
                           )}
                         </td>

@@ -121,7 +121,7 @@ export function MockInterview({
             />
 
             {errorMsg && (
-              <div className="flex items-center gap-2 text-xs text-[var(--color-danger)]">
+              <div className="flex items-center gap-2 text-xs text-[var(--color-error)]">
                 <AlertCircle className="h-3.5 w-3.5" />
                 <span>{errorMsg}</span>
               </div>

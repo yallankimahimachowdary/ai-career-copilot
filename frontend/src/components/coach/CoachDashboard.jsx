@@ -184,9 +184,9 @@ export function CoachDashboard({
       )}
 
       {error && (
-        <div className="flex items-center justify-between p-4 rounded-xl bg-[var(--color-danger)]/10 border border-[var(--color-danger)]/30 text-sm text-[var(--color-danger)]">
+        <div className="flex items-center justify-between p-4 rounded-xl bg-[var(--color-error)]/10 border border-[var(--color-error)]/30 text-sm text-[var(--color-error)]">
           <div className="flex items-center gap-3">
-            <AlertCircle className="h-5 w-5 shrink-0 text-[var(--color-danger)]" />
+            <AlertCircle className="h-5 w-5 shrink-0 text-[var(--color-error)]" />
             <div>
               <span className="font-semibold">Coach Agent: </span>
               <span>{error}</span>
@@ -195,7 +195,7 @@ export function CoachDashboard({
           <Button
             size="sm"
             variant="outline"
-            className="border-[var(--color-danger)]/30 text-[var(--color-danger)] hover:bg-[var(--color-danger)]/10 shrink-0"
+            className="border-[var(--color-error)]/30 text-[var(--color-error)] hover:bg-[var(--color-error)]/10 shrink-0"
             onClick={handleStartSession}
           >
             Retry

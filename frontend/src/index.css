@@ -33,7 +33,7 @@
   content: '';
   position: absolute;
   inset: -1px;
-  background: linear-gradient(135deg, rgba(80, 105, 141, 0.15), rgba(239, 230, 242, 0.4), transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 15%, transparent), color-mix(in srgb, var(--color-surface-lavender) 40%, transparent), transparent);
   border-radius: inherit;
   z-index: -1;
   pointer-events: none;

@@ -101,7 +101,7 @@ export function TrendingSkills({ skills = [], totalPostings = 0, narrative }) {
                         index === 0
                           ? "var(--color-primary)"
                           : entry.signal === "high"
-                          ? "var(--color-primary-light)"
+                          ? "var(--color-azure)"
                           : "var(--color-navy)"
                       }
                     />

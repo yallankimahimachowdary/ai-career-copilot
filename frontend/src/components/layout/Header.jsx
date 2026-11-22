@@ -24,7 +24,7 @@ export function Header({ activeResume, onSelectDemoResume, isConnected, onRefres
         {onToggleSidebar && (
           <button
             onClick={onToggleSidebar}
-            className="lg:hidden p-2 rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
+            className="lg:hidden p-2 rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-link)]"
             aria-label="Open Navigation Menu"
           >
             <Menu className="h-5 w-5" />
@@ -85,7 +85,7 @@ export function Header({ activeResume, onSelectDemoResume, isConnected, onRefres
           href="http://127.0.0.1:8000/docs"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors px-2 py-1 rounded-md hover:bg-[var(--color-surface-secondary)]"
+          className="inline-flex items-center gap-1.5 text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors px-2 py-1 rounded-md hover:bg-[var(--color-surface-secondary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-link)]"
         >
           <span className="hidden md:inline">API Docs</span>
           <ExternalLink className="h-3 w-3" />
@@ -99,7 +99,7 @@ export function Header({ activeResume, onSelectDemoResume, isConnected, onRefres
             onClick={handleLogout}
             title="Log out"
             aria-label="Log out"
-            className="p-1.5 rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-secondary)] hover:text-[var(--color-error)] transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-secondary)] hover:text-[var(--color-error)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-link)]"
           >
             <LogOut className="h-4 w-4" />
           </button>

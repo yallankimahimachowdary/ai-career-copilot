@@ -114,7 +114,7 @@ export function Sidebar({ isConnected = true, isOpen = false, onClose }) {
                   to={item.to}
                   onClick={() => onClose && onClose()}
                   className={({ isActive }) =>
-                    `group relative flex items-start gap-3 rounded-xl p-2.5 transition-all duration-150 ${
+                    `group relative flex items-start gap-3 rounded-xl p-2.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-link)] ${
                       isActive
                         ? "bg-[var(--color-surface-secondary)] border-l-4 border-l-[var(--color-primary)] border-y border-r border-[var(--color-border)] text-[var(--color-primary)] shadow-xs font-semibold"
                         : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-secondary)] border border-transparent"
@@ -179,7 +179,7 @@ export function Sidebar({ isConnected = true, isOpen = false, onClose }) {
                 onClick={handleLogout}
                 title="Sign Out"
                 aria-label="Sign Out"
-                className="p-1.5 rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-surface)] hover:text-[var(--color-error)] transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-surface)] hover:text-[var(--color-error)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-link)]"
               >
                 <LogOut className="h-4 w-4" />
               </button>

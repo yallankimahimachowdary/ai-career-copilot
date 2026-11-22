@@ -133,7 +133,7 @@ export function RegisterPage() {
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   aria-pressed={showPassword}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] p-1.5 focus:outline-none cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] p-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-link)] rounded-md cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -159,7 +159,7 @@ export function RegisterPage() {
 
           <div className="text-center text-xs text-[var(--color-text-secondary)]">
             Already have an account?{" "}
-            <Link to="/login" className="font-semibold text-[var(--color-link)] hover:underline">
+            <Link to="/login" className="font-semibold text-[var(--color-link)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-link)] rounded-xs">
               Sign in
             </Link>
           </div>

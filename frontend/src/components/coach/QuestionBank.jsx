@@ -150,7 +150,7 @@ export function QuestionBank({ questionBank, onPracticeQuestion }) {
             STAR Behavioral ({behavioral.length})
           </TabsTrigger>
           <TabsTrigger value="gap" className="text-xs">
-            <AlertCircle className="h-3.5 w-3.5 mr-1.5 text-[var(--color-danger)]" />
+            <AlertCircle className="h-3.5 w-3.5 mr-1.5 text-[var(--color-error)]" />
             Skill-Gap Probing ({gap.length})
           </TabsTrigger>
         </TabsList>

@@ -35,7 +35,7 @@ export function ThemeToggle({ className = "" }) {
         aria-label="Light mode"
         title="Light mode"
         onClick={() => setTheme("light")}
-        className={`flex items-center justify-center h-7 w-7 rounded-md transition-colors cursor-pointer ${
+        className={`flex items-center justify-center h-7 w-7 rounded-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-link)] ${
           theme === "light"
             ? "bg-[var(--color-surface)] text-[var(--color-primary)] shadow-xs font-semibold"
             : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
@@ -53,7 +53,7 @@ export function ThemeToggle({ className = "" }) {
         aria-label="Dark mode"
         title="Dark mode"
         onClick={() => setTheme("dark")}
-        className={`flex items-center justify-center h-7 w-7 rounded-md transition-colors cursor-pointer ${
+        className={`flex items-center justify-center h-7 w-7 rounded-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-link)] ${
           theme === "dark"
             ? "bg-[var(--color-surface)] text-[var(--color-link)] shadow-xs font-semibold"
             : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"

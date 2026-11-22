@@ -99,9 +99,9 @@ export function MarketDashboard({
       </Card>
 
       {error && (
-        <div className="flex items-center justify-between p-4 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700">
+        <div className="flex items-center justify-between p-4 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-border)] text-sm text-[var(--color-error)]">
           <div className="flex items-center gap-3">
-            <AlertCircle className="h-5 w-5 shrink-0 text-red-600" />
+            <AlertCircle className="h-5 w-5 shrink-0 text-[var(--color-error)]" />
             <div>
               <span className="font-semibold">Market Intelligence Agent Error: </span>
               <span>{error}</span>
@@ -110,7 +110,7 @@ export function MarketDashboard({
           <Button
             size="sm"
             variant="outline"
-            className="border-red-300 text-red-700 hover:bg-red-100 shrink-0"
+            className="border-[var(--color-border)] text-[var(--color-error)] hover:bg-[var(--color-surface-secondary)] shrink-0"
             onClick={handleRunSearch}
           >
             Retry
