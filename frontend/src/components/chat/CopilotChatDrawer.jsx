@@ -129,45 +129,45 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
       <button
         onClick={onToggle}
         aria-label="Open AI Career Copilot Assistant"
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#7A2D4A] hover:bg-[#63233B] text-white shadow-lg hover:shadow-xl transition-all duration-200 group cursor-pointer"
+        className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-text-inverse)] shadow-[var(--shadow-raised)] transition-all duration-200 group cursor-pointer"
       >
-        <Bot className="h-5 w-5 text-white animate-bounce" />
+        <Bot className="h-5 w-5 text-[var(--color-text-inverse)] animate-bounce" />
         <span className="text-xs font-semibold tracking-wide">Ask Career Copilot</span>
-        <span className="h-2 w-2 rounded-full bg-emerald-400" />
+        <span className="h-2 w-2 rounded-full bg-[var(--color-success)]" />
       </button>
     )
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 w-[95vw] sm:w-[480px] h-[640px] max-h-[85vh] rounded-2xl bg-[#FAF7F3] border border-[#DDD6E7] shadow-2xl flex flex-col overflow-hidden font-sans">
+    <div className="fixed bottom-6 right-6 z-50 w-[95vw] sm:w-[480px] h-[640px] max-h-[85vh] rounded-2xl bg-[var(--color-surface)] border border-[var(--color-border)] shadow-[var(--shadow-raised)] flex flex-col overflow-hidden font-sans">
       {/* Drawer Header */}
-      <div className="p-3.5 border-b border-[#DDD6E7] bg-white flex items-center justify-between shrink-0">
+      <div className="p-3.5 border-b border-[var(--color-border)] bg-[var(--color-surface)] flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-xl bg-[#7A2D4A] text-white flex items-center justify-center">
+          <div className="h-8 w-8 rounded-xl bg-[var(--color-primary)] text-[var(--color-text-inverse)] flex items-center justify-center shadow-xs">
             <Bot className="h-4 w-4" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-[#3A3A52]">AI Career Copilot</span>
-              <span className="text-[10px] font-mono bg-[#EDE7F6] text-[#7A2D4A] px-1.5 py-0.5 rounded font-medium">
+              <span className="text-sm font-bold text-[var(--color-text-primary)]">AI Career Copilot</span>
+              <span className="text-[10px] font-mono bg-[var(--color-surface-secondary)] text-[var(--color-primary)] border border-[var(--color-border)] px-1.5 py-0.5 rounded font-medium">
                 Adaptive Router
               </span>
             </div>
-            <p className="text-[11px] text-[#5C5C7A]">Multi-turn career coaching & RAG assistant</p>
+            <p className="text-[11px] text-[var(--color-text-secondary)]">Multi-turn career coaching & RAG assistant</p>
           </div>
         </div>
 
         <button
           onClick={onToggle}
           aria-label="Close Assistant"
-          className="p-1.5 rounded-lg text-[#5C5C7A] hover:bg-[#EDE7F6] hover:text-[#3A3A52] transition-colors"
+          className="p-1.5 rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
       {/* Messages Scroll Area */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+      <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[var(--color-background)]">
         {messages.map((m, idx) => (
           <div
             key={idx}
@@ -177,33 +177,33 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
           >
             {/* Intent Router Strategy & Decision Badges */}
             {m.role === "assistant" && m.router_decision && (
-              <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-[#5C5C7A]">
-                <div className="flex items-center gap-1.5 bg-[#EDE7F6] px-2 py-0.5 rounded-full border border-[#DDD6E7]">
-                  <Compass className="h-3 w-3 text-[#7A2D4A]" />
-                  <span className="font-semibold text-[#7A2D4A]">
+              <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-[var(--color-text-muted)]">
+                <div className="flex items-center gap-1.5 bg-[var(--color-surface-secondary)] px-2 py-0.5 rounded-full border border-[var(--color-border)]">
+                  <Compass className="h-3 w-3 text-[var(--color-primary)]" />
+                  <span className="font-semibold text-[var(--color-primary)]">
                     {m.router_decision.strategy_selected || m.router_decision.intent}
                   </span>
                   {m.router_decision.confidence != null && (
-                    <span className="font-mono text-[#5C5C7A]">
+                    <span className="font-mono text-[var(--color-text-muted)]">
                       ({Math.round(m.router_decision.confidence * 100)}% conf)
                     </span>
                   )}
                 </div>
 
                 {m.router_decision.backend && (
-                  <span className="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full border border-slate-200 capitalize font-medium">
+                  <span className="bg-[var(--color-surface-secondary)] text-[var(--color-text-secondary)] px-2 py-0.5 rounded-full border border-[var(--color-border)] capitalize font-medium">
                     Backend: {m.router_decision.backend}
                   </span>
                 )}
 
                 {m.router_decision.low_confidence && (
-                  <span className="bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full border border-amber-300 font-semibold">
+                  <span className="bg-[var(--color-surface-secondary)] text-[var(--color-warning)] px-2 py-0.5 rounded-full border border-[var(--color-border)] font-semibold">
                     Low Confidence
                   </span>
                 )}
 
                 {m.router_decision.fallback_used && (
-                  <span className="bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full border border-amber-300 font-semibold">
+                  <span className="bg-[var(--color-surface-secondary)] text-[var(--color-warning)] px-2 py-0.5 rounded-full border border-[var(--color-border)] font-semibold">
                     Fallback Used
                   </span>
                 )}
@@ -212,8 +212,8 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
 
             {/* Degraded Execution Banner */}
             {m.role === "assistant" && (m.degraded || (m.execution_trace?.status?.startsWith("degraded"))) && (
-              <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-900 flex items-start gap-2 max-w-[88%] shadow-xs">
-                <AlertCircle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+              <div className="p-2.5 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-warning)] text-xs text-[var(--color-warning)] flex items-start gap-2 max-w-[88%] shadow-xs">
+                <AlertCircle className="h-4 w-4 text-[var(--color-warning)] shrink-0 mt-0.5" />
                 <div>
                   <strong className="font-semibold">Degraded Execution: </strong>
                   <span>{m.degraded || m.execution_trace?.status || "One or more agent nodes experienced a failure; fallback output provided."}</span>
@@ -223,24 +223,24 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
 
             {/* Distinct Match Availability Notices */}
             {m.role === "assistant" && m.match_unavailable && (
-              <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-start gap-2 max-w-[88%] shadow-xs">
-                <AlertCircle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
+              <div className="p-2.5 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-error)] text-xs text-[var(--color-error)] flex items-start gap-2 max-w-[88%] shadow-xs">
+                <AlertCircle className="h-4 w-4 text-[var(--color-error)] shrink-0 mt-0.5" />
                 <span><strong>Notice:</strong> Job matching is currently unavailable in this session.</span>
               </div>
             )}
 
             {m.role === "assistant" && m.no_matching_jobs && !m.match_unavailable && (
-              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 flex items-start gap-2 max-w-[88%] shadow-xs">
-                <Compass className="h-4 w-4 text-slate-500 shrink-0 mt-0.5" />
+              <div className="p-2.5 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-border)] text-xs text-[var(--color-text-secondary)] flex items-start gap-2 max-w-[88%] shadow-xs">
+                <Compass className="h-4 w-4 text-[var(--color-text-muted)] shrink-0 mt-0.5" />
                 <span>No matching job postings found meeting current requirements.</span>
               </div>
             )}
 
             {/* Bubble Content */}
             {m.isError ? (
-              <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 space-y-2 max-w-[90%] shadow-xs">
+              <div className="p-3.5 rounded-xl bg-[var(--color-surface)] border border-[var(--color-error)] text-xs text-[var(--color-error)] space-y-2 max-w-[90%] shadow-xs">
                 <div className="flex items-start gap-2">
-                  <AlertCircle className="h-4 w-4 text-red-600 shrink-0 mt-0.5" />
+                  <AlertCircle className="h-4 w-4 text-[var(--color-error)] shrink-0 mt-0.5" />
                   <div className="flex-1 font-medium">{m.content}</div>
                 </div>
                 {m.failedQuery && (
@@ -250,7 +250,7 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
                       variant="outline"
                       onClick={() => handleSend(m.failedQuery)}
                       disabled={isLoading}
-                      className="text-xs h-7 border-red-300 text-red-800 hover:bg-red-100"
+                      className="text-xs h-7 border-[var(--color-error)] text-[var(--color-error)] hover:bg-[var(--color-surface-secondary)]"
                     >
                       <RotateCcw className="h-3 w-3 mr-1" />
                       Retry Query
@@ -262,8 +262,8 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
               <div
                 className={`p-3.5 rounded-2xl text-xs leading-relaxed max-w-[88%] shadow-xs ${
                   m.role === "user"
-                    ? "bg-[#7A2D4A] text-white rounded-br-xs"
-                    : "bg-white text-[#3A3A52] border border-[#DDD6E7] rounded-bl-xs"
+                    ? "bg-[var(--color-primary)] text-[var(--color-text-inverse)] rounded-br-xs"
+                    : "bg-[var(--color-surface)] text-[var(--color-text-primary)] border border-[var(--color-border)] rounded-bl-xs"
                 }`}
               >
                 <div className="space-y-2">
@@ -271,7 +271,7 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
                     const trimmed = block.trim()
                     if (trimmed.startsWith("### ")) {
                       return (
-                        <h4 key={bIdx} className="font-bold text-sm text-[#7A2D4A] pt-1">
+                        <h4 key={bIdx} className="font-bold text-sm text-[var(--color-primary)] pt-1">
                           {trimmed.slice(4)}
                         </h4>
                       )
@@ -279,7 +279,7 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
                     if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
                       const items = trimmed.split("\n").filter(Boolean)
                       return (
-                        <ul key={bIdx} className="list-disc list-inside space-y-1 pl-1 text-[#3A3A52]">
+                        <ul key={bIdx} className="list-disc list-inside space-y-1 pl-1 text-[var(--color-text-primary)]">
                           {items.map((item, iIdx) => {
                             const clean = item.replace(/^[-*]\s+/, "")
                             const parts = clean.split(/(\*\*[^*]+\*\*)/g)
@@ -287,7 +287,7 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
                               <li key={iIdx}>
                                 {parts.map((p, pIdx) =>
                                   p.startsWith("**") && p.endsWith("**") ? (
-                                    <strong key={pIdx} className="font-semibold text-[#7A2D4A]">
+                                    <strong key={pIdx} className="font-semibold text-[var(--color-primary)]">
                                       {p.slice(2, -2)}
                                     </strong>
                                   ) : (
@@ -303,7 +303,7 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
                     if (/^\d+\.\s+/.test(trimmed)) {
                       const items = trimmed.split("\n").filter(Boolean)
                       return (
-                        <ol key={bIdx} className="list-decimal list-inside space-y-1 pl-1 text-[#3A3A52]">
+                        <ol key={bIdx} className="list-decimal list-inside space-y-1 pl-1 text-[var(--color-text-primary)]">
                           {items.map((item, iIdx) => {
                             const clean = item.replace(/^\d+\.\s+/, "")
                             const parts = clean.split(/(\*\*[^*]+\*\*)/g)
@@ -311,7 +311,7 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
                               <li key={iIdx}>
                                 {parts.map((p, pIdx) =>
                                   p.startsWith("**") && p.endsWith("**") ? (
-                                    <strong key={pIdx} className="font-semibold text-[#7A2D4A]">
+                                    <strong key={pIdx} className="font-semibold text-[var(--color-primary)]">
                                       {p.slice(2, -2)}
                                     </strong>
                                   ) : (
@@ -331,7 +331,7 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
                           p.startsWith("**") && p.endsWith("**") ? (
                             <strong
                               key={pIdx}
-                              className={m.role === "user" ? "font-bold text-white" : "font-semibold text-[#3A3A52]"}
+                              className={m.role === "user" ? "font-bold text-[var(--color-text-inverse)]" : "font-semibold text-[var(--color-text-primary)]"}
                             >
                               {p.slice(2, -2)}
                             </strong>
@@ -355,32 +355,32 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
                   <button
                     type="button"
                     onClick={() => setExpandedTraces((prev) => ({ ...prev, [idx]: !prev[idx] }))}
-                    className="flex items-center gap-1.5 text-[11px] font-mono text-[#5C5C7A] hover:text-[#7A2D4A] cursor-pointer"
+                    className="flex items-center gap-1.5 text-[11px] font-mono text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] cursor-pointer"
                   >
                     <span>{isExpanded ? "Hide Execution Trace" : "View Execution Trace"}</span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#EDE7F6] text-[#7A2D4A] font-semibold">
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--color-surface-secondary)] text-[var(--color-primary)] border border-[var(--color-border)] font-semibold">
                       {trace.status || "completed"}
                     </span>
                     {isExpanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
                   </button>
 
                   {isExpanded && (
-                    <div className="p-3 rounded-xl bg-[#FAF7F3] border border-[#DDD6E7] text-[11px] space-y-2 font-mono">
-                      <div className="flex items-center justify-between text-[#3A3A52]">
+                    <div className="p-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] text-[11px] space-y-2 font-mono shadow-[var(--shadow-card)]">
+                      <div className="flex items-center justify-between text-[var(--color-text-primary)]">
                         <span>Backend: <strong>{trace.backend || "langgraph"}</strong></span>
                         <span>Status: <strong>{trace.status || "success"}</strong></span>
                       </div>
 
                       {trace.completed_nodes && trace.completed_nodes.length > 0 && (
                         <div>
-                          <span className="text-[#5C5C7A] block text-[10px] uppercase font-semibold">Node Sequence:</span>
+                          <span className="text-[var(--color-text-muted)] block text-[10px] uppercase font-semibold">Node Sequence:</span>
                           <div className="flex flex-wrap items-center gap-1 pt-0.5">
                             {trace.completed_nodes.map((node, nIdx) => (
                               <React.Fragment key={nIdx}>
-                                <span className="px-1.5 py-0.5 rounded bg-white border border-[#DDD6E7] text-[#3A3A52]">
+                                <span className="px-1.5 py-0.5 rounded bg-[var(--color-surface-secondary)] border border-[var(--color-border)] text-[var(--color-text-primary)]">
                                   {node}
                                 </span>
-                                {nIdx < trace.completed_nodes.length - 1 && <span className="text-[#5C5C7A]">➔</span>}
+                                {nIdx < trace.completed_nodes.length - 1 && <span className="text-[var(--color-text-muted)]">➔</span>}
                               </React.Fragment>
                             ))}
                           </div>
@@ -389,12 +389,12 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
 
                       {trace.node_timings_ms && Object.keys(trace.node_timings_ms).length > 0 && (
                         <div>
-                          <span className="text-[#5C5C7A] block text-[10px] uppercase font-semibold">Latency Timings:</span>
+                          <span className="text-[var(--color-text-muted)] block text-[10px] uppercase font-semibold">Latency Timings:</span>
                           <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 pt-0.5">
                             {Object.entries(trace.node_timings_ms).map(([node, ms]) => (
-                              <div key={node} className="flex justify-between text-[#5C5C7A]">
+                              <div key={node} className="flex justify-between text-[var(--color-text-secondary)]">
                                 <span>{node}:</span>
-                                <span className="text-[#3A3A52] font-semibold">{ms}ms</span>
+                                <span className="text-[var(--color-text-primary)] font-semibold">{ms}ms</span>
                               </div>
                             ))}
                           </div>
@@ -403,10 +403,10 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
 
                       {trace.retries && Object.keys(trace.retries).length > 0 && (
                         <div>
-                          <span className="text-[#5C5C7A] block text-[10px] uppercase font-semibold">Retries:</span>
+                          <span className="text-[var(--color-text-muted)] block text-[10px] uppercase font-semibold">Retries:</span>
                           <div className="flex flex-wrap gap-2 pt-0.5">
                             {Object.entries(trace.retries).map(([node, cnt]) => (
-                              <span key={node} className="text-[#3A3A52]">
+                              <span key={node} className="text-[var(--color-text-primary)]">
                                 {node}: {cnt}
                               </span>
                             ))}
@@ -415,12 +415,12 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
                       )}
 
                       {trace.errors && trace.errors.length > 0 && (
-                        <div className="space-y-1 pt-1 border-t border-[#DDD6E7]">
-                          <span className="text-red-700 block text-[10px] uppercase font-semibold">Recorded Node Errors:</span>
+                        <div className="space-y-1 pt-1 border-t border-[var(--color-border)]">
+                          <span className="text-[var(--color-error)] block text-[10px] uppercase font-semibold">Recorded Node Errors:</span>
                           {trace.errors.map((err, eIdx) => (
-                            <div key={eIdx} className="text-[10px] text-red-700 bg-red-50 p-1.5 rounded border border-red-200">
+                            <div key={eIdx} className="text-[10px] text-[var(--color-error)] bg-[var(--color-surface-secondary)] p-1.5 rounded border border-[var(--color-error)]/40">
                               <div><strong>{err.node || "agent"}:</strong> {err.message || err.error}</div>
-                              {err.host_port && <div className="text-[9px] text-red-600">Endpoint: {err.host_port}</div>}
+                              {err.host_port && <div className="text-[9px] text-[var(--color-error)]">Endpoint: {err.host_port}</div>}
                               <div className="text-[9px]">Recovered: {err.recovered ? "Yes" : "No"}</div>
                             </div>
                           ))}
@@ -434,9 +434,9 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
 
             {/* Actionable Recommendations */}
             {m.actionable_recommendations && m.actionable_recommendations.length > 0 && (
-              <div className="p-3 rounded-xl bg-white border border-[#DDD6E7] text-[11px] space-y-1 max-w-[88%] shadow-xs">
-                <span className="font-semibold text-[#3A3A52] block">Actionable Next Steps:</span>
-                <ul className="list-disc list-inside space-y-0.5 text-[#5C5C7A]">
+              <div className="p-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] text-[11px] space-y-1 max-w-[88%] shadow-xs">
+                <span className="font-semibold text-[var(--color-text-primary)] block">Actionable Next Steps:</span>
+                <ul className="list-disc list-inside space-y-0.5 text-[var(--color-text-secondary)]">
                   {m.actionable_recommendations.map((rec, rIdx) => (
                     <li key={rIdx}>{rec}</li>
                   ))}
@@ -451,7 +451,7 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
                   <button
                     key={fIdx}
                     onClick={() => handleSend(fu)}
-                    className="flex items-center gap-1 text-[10px] px-2.5 py-1 rounded-full bg-white hover:bg-[#EDE7F6] text-[#3A3A52] hover:text-[#7A2D4A] transition-colors border border-[#DDD6E7] cursor-pointer shadow-xs"
+                    className="flex items-center gap-1 text-[10px] px-2.5 py-1 rounded-full bg-[var(--color-surface)] hover:bg-[var(--color-surface-secondary)] text-[var(--color-text-primary)] hover:text-[var(--color-primary)] transition-colors border border-[var(--color-border)] cursor-pointer shadow-xs"
                   >
                     <span>{fu}</span>
                     <ArrowRight className="h-2.5 w-2.5 opacity-60" />
@@ -463,8 +463,8 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
         ))}
 
         {isLoading && (
-          <div className="flex items-center gap-2 p-3 rounded-xl bg-white border border-[#DDD6E7] text-xs text-[#5C5C7A] w-fit shadow-xs">
-            <Loader2 className="h-3.5 w-3.5 animate-spin text-[#7A2D4A]" />
+          <div className="flex items-center gap-2 p-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] text-xs text-[var(--color-text-secondary)] w-fit shadow-xs">
+            <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--color-primary)]" />
             <span>Evaluating query semantics & executing strategy...</span>
           </div>
         )}
@@ -473,7 +473,7 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
       </div>
 
       {/* Input Bar */}
-      <div className="p-3 border-t border-[#DDD6E7] bg-white">
+      <div className="p-3 border-t border-[var(--color-border)] bg-[var(--color-surface)]">
         <form
           onSubmit={(e) => {
             e.preventDefault()
@@ -486,14 +486,14 @@ export function CopilotChatDrawer({ activeResume, isOpen, onToggle }) {
             onChange={(e) => setInputQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Ask about jobs, skill gaps, interview practice, salaries..."
-            className="text-xs h-9 bg-white border-[#DDD6E7] text-[#3A3A52] focus:border-[#7A2D4A]"
+            className="text-xs h-9 bg-[var(--color-surface)] border-[var(--color-border)] text-[var(--color-text-primary)] focus:border-[var(--color-primary)]"
             disabled={isLoading}
           />
           <Button
             type="submit"
             size="sm"
             disabled={isLoading || !inputQuery.trim()}
-            className="h-9 px-3 shrink-0 bg-[#7A2D4A] hover:bg-[#63233B] text-white"
+            className="h-9 px-3 shrink-0 bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-text-inverse)]"
           >
             <Send className="h-3.5 w-3.5" />
           </Button>
