@@ -49,7 +49,8 @@ export function ThemeProvider({ children }) {
     const handleChange = (e) => {
       try {
         const saved = localStorage.getItem("theme")
-        if (!saved) {
+        // Follow OS theme changes only while no valid "theme" value is saved
+        if (saved !== "light" && saved !== "dark") {
           const sysTheme = e.matches ? "dark" : "light"
           setThemeState(sysTheme)
         }

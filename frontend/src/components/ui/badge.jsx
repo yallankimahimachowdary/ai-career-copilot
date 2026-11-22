@@ -3,15 +3,15 @@ import { cn } from "@/lib/utils"
 
 export function Badge({ className, variant = "default", children, ...props }) {
   const variants = {
-    default: "bg-[#EDE7F6] text-[#3A3A52] border-[#DDD6E7]",
-    primary: "bg-[#F9EBF0] text-[#7A2D4A] border-[#DDD6E7]",
-    burgundy: "bg-[#7A2D4A] text-white border-[#7A2D4A]",
-    lavender: "bg-[#EDE7F6] text-[#3A3A52] border-[#DDD6E7]",
-    success: "bg-emerald-50 text-emerald-800 border-emerald-200",
-    warning: "bg-amber-50 text-amber-800 border-amber-200",
-    danger: "bg-red-50 text-red-800 border-red-200",
-    purple: "bg-[#EDE7F6] text-[#7A2D4A] border-[#DDD6E7]",
-    outline: "border border-[#DDD6E7] text-[#3A3A52] bg-white",
+    default: "bg-[var(--color-surface-secondary)] text-[var(--color-text-secondary)] border-[var(--color-border)]",
+    primary: "bg-[var(--color-surface-secondary)] text-[var(--color-primary)] border-[var(--color-border)]",
+    burgundy: "bg-[var(--color-primary)] text-[var(--color-text-inverse)] border-[var(--color-primary)]",
+    lavender: "bg-[var(--color-surface-lavender)] text-[var(--color-text-primary)] border-[var(--color-border)]",
+    success: "bg-[var(--color-surface-secondary)] text-[var(--color-success)] border-[var(--color-border)]",
+    warning: "bg-[var(--color-surface-secondary)] text-[var(--color-warning)] border-[var(--color-border)]",
+    danger: "bg-[var(--color-surface-secondary)] text-[var(--color-error)] border-[var(--color-border)]",
+    purple: "bg-[var(--color-surface-secondary)] text-[var(--color-primary)] border-[var(--color-border)]",
+    outline: "border border-[var(--color-border)] text-[var(--color-text-primary)] bg-[var(--color-surface)]",
   }
 
   return (

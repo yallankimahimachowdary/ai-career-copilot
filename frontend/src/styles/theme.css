@@ -102,19 +102,39 @@
   --agent-market-bg: #142E36;
 }
 
-/* Smooth transition for theme switching (150ms) */
-html.theme-transitioning,
-html.theme-transitioning *,
-html.theme-transitioning *::before,
-html.theme-transitioning *::after {
+/* Scoped transition for theme switching (150ms) - excluded from SVGs and charts */
+html.theme-transitioning body,
+html.theme-transitioning header,
+html.theme-transitioning aside,
+html.theme-transitioning main,
+html.theme-transitioning nav,
+html.theme-transitioning section,
+html.theme-transitioning article,
+html.theme-transitioning div:not([data-recharts-surface]):not(svg *),
+html.theme-transitioning button,
+html.theme-transitioning input,
+html.theme-transitioning a,
+html.theme-transitioning p,
+html.theme-transitioning span,
+html.theme-transitioning h1,
+html.theme-transitioning h2,
+html.theme-transitioning h3,
+html.theme-transitioning h4 {
   transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.theme-transitioning,
-  html.theme-transitioning *,
-  html.theme-transitioning *::before,
-  html.theme-transitioning *::after {
+  html.theme-transitioning body,
+  html.theme-transitioning header,
+  html.theme-transitioning aside,
+  html.theme-transitioning main,
+  html.theme-transitioning nav,
+  html.theme-transitioning section,
+  html.theme-transitioning article,
+  html.theme-transitioning div,
+  html.theme-transitioning button,
+  html.theme-transitioning input,
+  html.theme-transitioning a {
     transition: none !important;
   }
 }
