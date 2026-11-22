@@ -5,7 +5,7 @@ import { ResumeList } from "@/components/resume/ResumeList"
 import { ResumeProfileCard } from "@/components/resume/ResumeProfileCard"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { resumeApi } from "@/api/resumeApi"
-import { UploadCloud, FileText, CheckCircle2 } from "lucide-react"
+import { UploadCloud, FileText } from "lucide-react"
 
 export function ResumePage({ activeResume, setActiveResume, isConnected }) {
   const [resumes, setResumes] = useState([])
@@ -99,31 +99,31 @@ export function ResumePage({ activeResume, setActiveResume, isConnected }) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Upload & History (5 cols) */}
         <div className="lg:col-span-5 space-y-6">
-          <Card className="border-[#DDD6E7] shadow-xs">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-base flex items-center gap-2">
-                <UploadCloud className="h-4 w-4 text-[#7A2D4A]" />
+          <Card className="border-[var(--color-border)] shadow-[var(--shadow-card)]">
+            <CardHeader className="pb-3 border-b border-[var(--color-border)]">
+              <CardTitle className="text-base flex items-center gap-2 text-[var(--color-text-primary)]">
+                <UploadCloud className="h-4 w-4 text-[var(--agent-parser)]" />
                 Upload Resume Document
               </CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="pt-4">
               <ResumeUploader onUploadSuccess={handleUpload} isUploading={isUploading} />
               {uploadError && (
-                <p className="text-xs text-rose-500 mt-2 font-medium">{uploadError}</p>
+                <p className="text-xs text-[var(--color-error)] mt-2 font-medium">{uploadError}</p>
               )}
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-base flex items-center justify-between">
+          <Card className="border-[var(--color-border)] shadow-[var(--shadow-card)]">
+            <CardHeader className="pb-3 border-b border-[var(--color-border)]">
+              <CardTitle className="text-base flex items-center justify-between text-[var(--color-text-primary)]">
                 <span className="flex items-center gap-2">
-                  <FileText className="h-4 w-4 text-[#7A2D4A]" />
+                  <FileText className="h-4 w-4 text-[var(--agent-parser)]" />
                   Uploaded Profiles ({resumes.length})
                 </span>
               </CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="pt-4">
               <ResumeList
                 resumes={resumes}
                 activeResumeId={activeResume?.id}
@@ -142,3 +142,5 @@ export function ResumePage({ activeResume, setActiveResume, isConnected }) {
     </PageContainer>
   )
 }
+
+export default ResumePage

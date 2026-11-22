@@ -53,37 +53,37 @@ export function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#FAF7F3] p-4 sm:p-6 lg:p-8 font-sans">
+    <div className="min-h-screen flex items-center justify-center bg-[var(--color-background)] p-4 sm:p-6 lg:p-8 font-sans">
       <div className="w-full max-w-md space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#7A2D4A] shadow-sm mb-1">
-            <Bot className="h-6 w-6 text-white" />
+          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-primary)] shadow-sm mb-1">
+            <Bot className="h-6 w-6 text-[var(--color-text-inverse)]" />
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#3A3A52]">AI Career Copilot</h1>
-          <p className="text-xs text-[#5C5C7A]">Sign in to access your student career intelligence workspace</p>
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--color-text-primary)]">AI Career Copilot</h1>
+          <p className="text-xs text-[var(--color-text-secondary)]">Sign in to access your student career intelligence workspace</p>
         </div>
 
         {/* Login Card */}
-        <div className="rounded-2xl border border-[#DDD6E7] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8 shadow-[var(--shadow-card)] space-y-6">
           <div className="space-y-1">
-            <h2 className="text-lg font-semibold text-[#3A3A52]">Student Login</h2>
-            <p className="text-xs text-[#5C5C7A]">Enter your credentials to continue your career journey</p>
+            <h2 className="text-lg font-semibold text-[var(--color-text-primary)]">Student Login</h2>
+            <p className="text-xs text-[var(--color-text-secondary)]">Enter your credentials to continue your career journey</p>
           </div>
 
           {error && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-xl bg-red-50 p-3.5 text-xs text-red-800 border border-red-200"
+              className="flex items-start gap-2.5 rounded-xl bg-[var(--color-surface-secondary)] p-3.5 text-xs text-[var(--color-error)] border border-[var(--color-error)]"
             >
-              <AlertCircle className="h-4 w-4 shrink-0 text-red-600 mt-0.5" />
+              <AlertCircle className="h-4 w-4 shrink-0 text-[var(--color-error)] mt-0.5" />
               <div className="flex-1 font-medium">{error}</div>
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             <div className="space-y-1.5">
-              <label htmlFor="login-email" className="block text-xs font-semibold text-[#3A3A52]">
+              <label htmlFor="login-email" className="block text-xs font-semibold text-[var(--color-text-primary)]">
                 Email Address
               </label>
               <Input
@@ -95,13 +95,13 @@ export function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@university.edu"
-                className="min-h-[46px] border-[#DDD6E7] focus-visible:ring-[#7A2D4A]"
+                className="min-h-[46px] border-[var(--color-border)] focus-visible:ring-[var(--color-link)]"
               />
             </div>
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label htmlFor="login-password" className="block text-xs font-semibold text-[#3A3A52]">
+                <label htmlFor="login-password" className="block text-xs font-semibold text-[var(--color-text-primary)]">
                   Password
                 </label>
               </div>
@@ -115,14 +115,14 @@ export function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="min-h-[46px] pr-11 border-[#DDD6E7] focus-visible:ring-[#7A2D4A]"
+                  className="min-h-[46px] pr-11 border-[var(--color-border)] focus-visible:ring-[var(--color-link)]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   aria-pressed={showPassword}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#797996] hover:text-[#3A3A52] p-1.5 focus:outline-none"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] p-1.5 focus:outline-none cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -132,7 +132,7 @@ export function LoginPage() {
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="w-full min-h-[46px] bg-[#7A2D4A] hover:bg-[#63233B] text-white font-medium text-sm rounded-xl shadow-xs transition-colors"
+              className="w-full min-h-[46px] bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-text-inverse)] font-medium text-sm rounded-xl shadow-xs transition-colors"
             >
               {isSubmitting ? (
                 <>
@@ -147,9 +147,9 @@ export function LoginPage() {
 
           <div className="relative flex items-center justify-center">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-[#DDD6E7]" />
+              <div className="w-full border-t border-[var(--color-border)]" />
             </div>
-            <span className="relative bg-white px-3 text-[11px] uppercase tracking-wider text-[#797996] font-medium">
+            <span className="relative bg-[var(--color-surface)] px-3 text-[11px] uppercase tracking-wider text-[var(--color-text-muted)] font-medium">
               Or explore
             </span>
           </div>
@@ -159,22 +159,22 @@ export function LoginPage() {
             variant="secondary"
             onClick={handleDemoLogin}
             disabled={isSubmitting}
-            className="w-full min-h-[42px] border border-[#DDD6E7] bg-[#FAF7F3] hover:bg-[#EDE7F6] text-[#7A2D4A] text-xs font-semibold rounded-xl transition-colors"
+            className="w-full min-h-[42px] border border-[var(--color-border)] bg-[var(--color-surface-secondary)] hover:bg-[var(--color-surface)] text-[var(--color-primary)] text-xs font-semibold rounded-xl transition-colors"
           >
-            <Sparkles className="h-3.5 w-3.5 mr-1.5 text-[#7A2D4A]" />
+            <Sparkles className="h-3.5 w-3.5 mr-1.5 text-[var(--color-primary)]" />
             Try Pre-seeded Demo Credentials
           </Button>
 
-          <div className="text-center text-xs text-[#5C5C7A]">
+          <div className="text-center text-xs text-[var(--color-text-secondary)]">
             Don't have an account yet?{" "}
-            <Link to="/register" className="font-semibold text-[#7A2D4A] hover:underline">
+            <Link to="/register" className="font-semibold text-[var(--color-link)] hover:underline">
               Create an account
             </Link>
           </div>
         </div>
 
         {/* Footer info */}
-        <p className="text-center text-[11px] text-[#797996]">
+        <p className="text-center text-[11px] text-[var(--color-text-muted)]">
           AI Career Copilot • Multi-Agent Explainable Career Guidance
         </p>
       </div>

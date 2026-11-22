@@ -21,7 +21,7 @@ export function getSkillVariant(skill) {
 
 export function SkillBadges({ skills = [], maxDisplay, className = "" }) {
   if (!skills || skills.length === 0) {
-    return <span className="text-xs text-slate-400 italic">No skills listed</span>
+    return <span className="text-xs text-[var(--color-text-muted)] italic">No skills listed</span>
   }
 
   const displayedSkills = maxDisplay ? skills.slice(0, maxDisplay) : skills
@@ -38,10 +38,12 @@ export function SkillBadges({ skills = [], maxDisplay, className = "" }) {
         )
       })}
       {remainingCount > 0 && (
-        <Badge variant="outline" className="text-slate-400">
+        <Badge variant="outline" className="text-[var(--color-text-muted)] border-[var(--color-border)]">
           +{remainingCount} more
         </Badge>
       )}
     </div>
   )
 }
+
+export default SkillBadges

@@ -14,7 +14,7 @@ import { Info } from "lucide-react"
 export function ShapWaterfall({ explanations = [] }) {
   if (!explanations || explanations.length === 0) {
     return (
-      <div className="p-6 text-center text-xs text-[#5C5C7A] border border-[#DDD6E7] rounded-xl bg-white">
+      <div className="p-6 text-center text-xs text-[var(--color-text-secondary)] border border-[var(--color-border)] rounded-xl bg-[var(--color-surface)]">
         No SHAP attribution values generated for this match.
       </div>
     )
@@ -33,13 +33,13 @@ export function ShapWaterfall({ explanations = [] }) {
     if (active && payload && payload.length) {
       const d = payload[0].payload
       return (
-        <div className="p-3 rounded-xl bg-white border border-[#DDD6E7] shadow-lg max-w-xs text-xs space-y-1 z-50">
-          <div className="flex items-center justify-between font-bold text-[#3A3A52]">
+        <div className="p-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] shadow-lg max-w-xs text-xs space-y-1 z-50">
+          <div className="flex items-center justify-between font-bold text-[var(--color-text-primary)]">
             <span>{d.name}</span>
-            <span className={d.isPositive ? "text-emerald-700" : "text-red-700"}>{d.impact}</span>
+            <span className={d.isPositive ? "text-[var(--color-success)]" : "text-[var(--color-error)]"}>{d.impact}</span>
           </div>
-          <p className="text-[#5C5C7A] leading-relaxed">{d.description}</p>
-          <div className="text-[10px] text-[#5C5C7A] font-mono pt-1">SHAP value: {d.shap}</div>
+          <p className="text-[var(--color-text-secondary)] leading-relaxed">{d.description}</p>
+          <div className="text-[10px] text-[var(--color-text-muted)] font-mono pt-1">SHAP value: {d.shap}</div>
         </div>
       )
     }
@@ -48,22 +48,22 @@ export function ShapWaterfall({ explanations = [] }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between text-xs text-[#5C5C7A]">
-        <span className="flex items-center gap-1.5 font-medium text-[#3A3A52]">
-          <Info className="h-3.5 w-3.5 text-[#7A2D4A]" />
+      <div className="flex items-center justify-between text-xs text-[var(--color-text-secondary)]">
+        <span className="flex items-center gap-1.5 font-medium text-[var(--color-text-primary)]">
+          <Info className="h-3.5 w-3.5 text-[var(--color-primary)]" />
           TreeSHAP Local Feature Attribution
         </span>
         <div className="flex items-center gap-3 text-[11px]">
           <span className="flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-emerald-600" /> Positive Fit Drivers
+            <span className="h-2 w-2 rounded-full bg-[var(--color-success)]" /> Positive Fit Drivers
           </span>
           <span className="flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-red-600" /> Missing Requirement Penalties
+            <span className="h-2 w-2 rounded-full bg-[var(--color-error)]" /> Missing Requirement Penalties
           </span>
         </div>
       </div>
 
-      <div className="h-64 w-full bg-white rounded-xl p-2 border border-[#DDD6E7]">
+      <div className="h-64 w-full bg-[var(--color-surface)] rounded-xl p-2 border border-[var(--color-border)]">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             data={data}
@@ -73,25 +73,25 @@ export function ShapWaterfall({ explanations = [] }) {
             <XAxis
               type="number"
               domain={["auto", "auto"]}
-              tick={{ fill: "#5C5C7A", fontSize: 11 }}
+              tick={{ fill: "var(--color-text-secondary)", fontSize: 11 }}
               tickLine={false}
-              axisLine={{ stroke: "#DDD6E7" }}
+              axisLine={{ stroke: "var(--color-border)" }}
             />
             <YAxis
               type="category"
               dataKey="name"
-              tick={{ fill: "#3A3A52", fontSize: 11 }}
+              tick={{ fill: "var(--color-text-primary)", fontSize: 11 }}
               tickLine={false}
-              axisLine={{ stroke: "#DDD6E7" }}
+              axisLine={{ stroke: "var(--color-border)" }}
               width={100}
             />
             <Tooltip content={<CustomTooltip />} />
-            <ReferenceLine x={0} stroke="#DDD6E7" strokeDasharray="3 3" />
+            <ReferenceLine x={0} stroke="var(--color-border)" strokeDasharray="3 3" />
             <Bar dataKey="shap" radius={[4, 4, 4, 4]}>
               {data.map((entry, index) => (
                 <Cell
                   key={`cell-${index}`}
-                  fill={entry.isPositive ? "#059669" : "#DC2626"}
+                  fill={entry.isPositive ? "var(--color-success)" : "var(--color-error)"}
                   fillOpacity={0.85}
                 />
               ))}
@@ -105,20 +105,20 @@ export function ShapWaterfall({ explanations = [] }) {
         {explanations.map((exp, idx) => (
           <div
             key={idx}
-            className="flex items-start gap-2.5 p-2.5 rounded-lg bg-[#FAF7F3] border border-[#DDD6E7] text-xs"
+            className="flex items-start gap-2.5 p-2.5 rounded-lg bg-[var(--color-surface-secondary)] border border-[var(--color-border)] text-xs"
           >
             <span
               className={`font-mono font-bold px-1.5 py-0.5 rounded text-[10px] shrink-0 mt-0.5 ${
                 exp.shap_value >= 0
-                  ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-                  : "bg-red-50 text-red-700 border border-red-200"
+                  ? "bg-[var(--color-surface)] text-[var(--color-success)] border border-[var(--color-border)]"
+                  : "bg-[var(--color-surface)] text-[var(--color-error)] border border-[var(--color-border)]"
               }`}
             >
               {exp.impact || (exp.shap_value >= 0 ? `+${(exp.shap_value * 100).toFixed(1)}%` : `${(exp.shap_value * 100).toFixed(1)}%`)}
             </span>
             <div className="space-y-0.5">
-              <span className="font-semibold text-[#3A3A52]">{exp.display_name}: </span>
-              <span className="text-[#5C5C7A]">{exp.description}</span>
+              <span className="font-semibold text-[var(--color-text-primary)]">{exp.display_name}: </span>
+              <span className="text-[var(--color-text-secondary)]">{exp.description}</span>
             </div>
           </div>
         ))}
@@ -126,3 +126,5 @@ export function ShapWaterfall({ explanations = [] }) {
     </div>
   )
 }
+
+export default ShapWaterfall

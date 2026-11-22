@@ -45,37 +45,37 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#FAF7F3] p-4 sm:p-6 lg:p-8 font-sans">
+    <div className="min-h-screen flex items-center justify-center bg-[var(--color-background)] p-4 sm:p-6 lg:p-8 font-sans">
       <div className="w-full max-w-md space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#7A2D4A] shadow-sm mb-1">
-            <Bot className="h-6 w-6 text-white" />
+          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-primary)] shadow-sm mb-1">
+            <Bot className="h-6 w-6 text-[var(--color-text-inverse)]" />
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#3A3A52]">AI Career Copilot</h1>
-          <p className="text-xs text-[#5C5C7A]">Create your student account to analyze resumes and match roles</p>
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--color-text-primary)]">AI Career Copilot</h1>
+          <p className="text-xs text-[var(--color-text-secondary)]">Create your student account to analyze resumes and match roles</p>
         </div>
 
         {/* Register Card */}
-        <div className="rounded-2xl border border-[#DDD6E7] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8 shadow-[var(--shadow-card)] space-y-6">
           <div className="space-y-1">
-            <h2 className="text-lg font-semibold text-[#3A3A52]">Student Registration</h2>
-            <p className="text-xs text-[#5C5C7A]">Enter your details to create your personalized workspace</p>
+            <h2 className="text-lg font-semibold text-[var(--color-text-primary)]">Student Registration</h2>
+            <p className="text-xs text-[var(--color-text-secondary)]">Enter your details to create your personalized workspace</p>
           </div>
 
           {error && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-xl bg-red-50 p-3.5 text-xs text-red-800 border border-red-200"
+              className="flex items-start gap-2.5 rounded-xl bg-[var(--color-surface-secondary)] p-3.5 text-xs text-[var(--color-error)] border border-[var(--color-error)]"
             >
-              <AlertCircle className="h-4 w-4 shrink-0 text-red-600 mt-0.5" />
+              <AlertCircle className="h-4 w-4 shrink-0 text-[var(--color-error)] mt-0.5" />
               <div className="flex-1 font-medium">{error}</div>
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             <div className="space-y-1.5">
-              <label htmlFor="reg-name" className="block text-xs font-semibold text-[#3A3A52]">
+              <label htmlFor="reg-name" className="block text-xs font-semibold text-[var(--color-text-primary)]">
                 Full Name
               </label>
               <Input
@@ -86,12 +86,12 @@ export function RegisterPage() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Alex Rivera"
-                className="min-h-[46px] border-[#DDD6E7] focus-visible:ring-[#7A2D4A]"
+                className="min-h-[46px] border-[var(--color-border)] focus-visible:ring-[var(--color-link)]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="reg-email" className="block text-xs font-semibold text-[#3A3A52]">
+              <label htmlFor="reg-email" className="block text-xs font-semibold text-[var(--color-text-primary)]">
                 Email Address
               </label>
               <Input
@@ -103,12 +103,12 @@ export function RegisterPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="alex.rivera@university.edu"
-                className="min-h-[46px] border-[#DDD6E7] focus-visible:ring-[#7A2D4A]"
+                className="min-h-[46px] border-[var(--color-border)] focus-visible:ring-[var(--color-link)]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="reg-password" className="block text-xs font-semibold text-[#3A3A52]">
+              <label htmlFor="reg-password" className="block text-xs font-semibold text-[var(--color-text-primary)]">
                 Password
               </label>
               <div className="relative">
@@ -122,25 +122,25 @@ export function RegisterPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="At least 8 characters"
-                  className="min-h-[46px] pr-11 border-[#DDD6E7] focus-visible:ring-[#7A2D4A]"
+                  className="min-h-[46px] pr-11 border-[var(--color-border)] focus-visible:ring-[var(--color-link)]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   aria-pressed={showPassword}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#797996] hover:text-[#3A3A52] p-1.5 focus:outline-none"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] p-1.5 focus:outline-none cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
-              <p className="text-[11px] text-[#797996]">Must be at least 8 characters.</p>
+              <p className="text-[11px] text-[var(--color-text-muted)]">Must be at least 8 characters.</p>
             </div>
 
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="w-full min-h-[46px] bg-[#7A2D4A] hover:bg-[#63233B] text-white font-medium text-sm rounded-xl shadow-xs transition-colors"
+              className="w-full min-h-[46px] bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-text-inverse)] font-medium text-sm rounded-xl shadow-xs transition-colors"
             >
               {isSubmitting ? (
                 <>
@@ -153,15 +153,15 @@ export function RegisterPage() {
             </Button>
           </form>
 
-          <div className="text-center text-xs text-[#5C5C7A]">
+          <div className="text-center text-xs text-[var(--color-text-secondary)]">
             Already have an account?{" "}
-            <Link to="/login" className="font-semibold text-[#7A2D4A] hover:underline">
+            <Link to="/login" className="font-semibold text-[var(--color-link)] hover:underline">
               Sign in
             </Link>
           </div>
         </div>
 
-        <p className="text-center text-[11px] text-[#797996]">
+        <p className="text-center text-[11px] text-[var(--color-text-muted)]">
           AI Career Copilot • Multi-Agent Explainable Career Guidance
         </p>
       </div>

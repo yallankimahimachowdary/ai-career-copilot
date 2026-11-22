@@ -157,7 +157,7 @@ export function DashboardPage({ activeResume, onSelectDemoResume, onSelectJobFor
               <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
                 Identified Skills
               </span>
-              <div className="font-bold text-sm sm:text-base text-[var(--color-primary)] font-mono tabular-nums">
+              <div className="font-bold text-sm sm:text-base text-[var(--color-primary)] tabular-nums">
                 {skillsCount > 0 ? `${skillsCount} skills` : "—"}
               </div>
             </div>
@@ -165,7 +165,7 @@ export function DashboardPage({ activeResume, onSelectDemoResume, onSelectJobFor
               <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
                 Top Match Fit
               </span>
-              <div className="font-bold text-sm sm:text-base text-[var(--color-success)] font-mono tabular-nums">
+              <div className="font-bold text-sm sm:text-base text-[var(--color-success)] tabular-nums">
                 {highestScore !== null ? `${highestScore}%` : "—"}
               </div>
             </div>
@@ -173,7 +173,7 @@ export function DashboardPage({ activeResume, onSelectDemoResume, onSelectJobFor
               <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
                 Indexed Market Jobs
               </span>
-              <div className="font-bold text-sm sm:text-base text-[var(--color-text-primary)] font-mono tabular-nums">
+              <div className="font-bold text-sm sm:text-base text-[var(--color-text-primary)] tabular-nums">
                 {jobStats.total > 0 ? `${jobStats.total.toLocaleString()} postings` : "Indexing..."}
               </div>
             </div>

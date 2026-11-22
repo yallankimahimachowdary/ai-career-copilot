@@ -1,11 +1,9 @@
 import React, { useCallback, useState } from "react"
 import { useDropzone } from "react-dropzone"
-import { UploadCloud, File, AlertCircle, CheckCircle2, Loader2 } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { UploadCloud, AlertCircle, Loader2 } from "lucide-react"
 
-export function ResumeUploader({ onUploadSuccess, isUploading, uploadProgress }) {
+export function ResumeUploader({ onUploadSuccess, isUploading }) {
   const [dragError, setDragError] = useState(null)
-  const [selectedFile, setSelectedFile] = useState(null)
 
   const onDrop = useCallback(
     (acceptedFiles, rejectedFiles) => {
@@ -24,7 +22,6 @@ export function ResumeUploader({ onUploadSuccess, isUploading, uploadProgress })
 
       if (acceptedFiles && acceptedFiles.length > 0) {
         const file = acceptedFiles[0]
-        setSelectedFile(file)
         if (onUploadSuccess) {
           onUploadSuccess(file)
         }
@@ -51,8 +48,8 @@ export function ResumeUploader({ onUploadSuccess, isUploading, uploadProgress })
         {...getRootProps()}
         className={`relative flex flex-col items-center justify-center p-8 border-2 border-dashed rounded-2xl transition-all duration-200 cursor-pointer text-center ${
           isDragActive
-            ? "border-[#7A2D4A] bg-[#EDE7F6] scale-[1.01]"
-            : "border-[#DDD6E7] hover:border-[#7A2D4A] bg-[#FAF7F3] hover:bg-[#EDE7F6]/50"
+            ? "border-[var(--color-primary)] bg-[var(--color-surface-secondary)] scale-[1.01]"
+            : "border-[var(--color-border)] hover:border-[var(--color-primary)] bg-[var(--color-surface-secondary)]/40 hover:bg-[var(--color-surface-secondary)]"
         } ${isUploading ? "pointer-events-none opacity-80" : ""}`}
       >
         <input {...getInputProps()} />
@@ -60,34 +57,34 @@ export function ResumeUploader({ onUploadSuccess, isUploading, uploadProgress })
         {isUploading ? (
           <div className="flex flex-col items-center space-y-3">
             <div className="relative">
-              <div className="h-14 w-14 rounded-full bg-[#EDE7F6] flex items-center justify-center">
-                <Loader2 className="h-7 w-7 text-[#7A2D4A] animate-spin" />
+              <div className="h-14 w-14 rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] flex items-center justify-center shadow-xs">
+                <Loader2 className="h-7 w-7 text-[var(--color-primary)] animate-spin" />
               </div>
             </div>
             <div>
-              <p className="text-sm font-semibold text-[#3A3A52]">Extracting & Vectorizing Resume...</p>
-              <p className="text-xs text-[#5C5C7A] mt-1">
+              <p className="text-sm font-semibold text-[var(--color-text-primary)]">Extracting & Vectorizing Resume...</p>
+              <p className="text-xs text-[var(--color-text-secondary)] mt-1">
                 Running Parser Agent (Rule-Based + Entity NLP) & embedding generation
               </p>
             </div>
           </div>
         ) : (
           <div className="flex flex-col items-center space-y-3">
-            <div className="h-12 w-12 rounded-full bg-[#EDE7F6] border border-[#DDD6E7] flex items-center justify-center text-[#7A2D4A]">
+            <div className="h-12 w-12 rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-primary)] shadow-xs">
               <UploadCloud className="h-6 w-6" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-[#3A3A52]">
+              <p className="text-sm font-semibold text-[var(--color-text-primary)]">
                 {isDragActive ? "Drop the resume here..." : "Drag & drop your resume, or browse"}
               </p>
-              <p className="text-xs text-[#5C5C7A] mt-1">Supports PDF, DOCX, TXT up to 10 MB</p>
+              <p className="text-xs text-[var(--color-text-secondary)] mt-1">Supports PDF, DOCX, TXT up to 10 MB</p>
             </div>
           </div>
         )}
       </div>
 
       {dragError && (
-        <div className="flex items-center gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">
+        <div className="flex items-center gap-2 p-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-error)] text-xs text-[var(--color-error)] shadow-xs">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{dragError}</span>
         </div>
@@ -95,3 +92,5 @@ export function ResumeUploader({ onUploadSuccess, isUploading, uploadProgress })
     </div>
   )
 }
+
+export default ResumeUploader

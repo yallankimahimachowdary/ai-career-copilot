@@ -45,9 +45,9 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
 
   if (!resume || !resume.parsed_data) {
     return (
-      <div className="flex flex-col items-center justify-center p-12 border border-[#DDD6E7] rounded-2xl bg-white text-center space-y-3 shadow-xs">
-        <Sparkles className="h-10 w-10 text-[#7A2D4A] animate-pulse" />
-        <p className="text-sm text-[#5C5C7A]">Select or upload a resume to view extracted profile entities.</p>
+      <div className="flex flex-col items-center justify-center p-12 border border-[var(--color-border)] rounded-2xl bg-[var(--color-surface)] text-center space-y-3 shadow-[var(--shadow-card)]">
+        <Sparkles className="h-10 w-10 text-[var(--color-primary)] animate-pulse" />
+        <p className="text-sm text-[var(--color-text-secondary)]">Select or upload a resume to view extracted profile entities.</p>
       </div>
     )
   }
@@ -109,12 +109,12 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
   return (
     <div className="space-y-6">
       {/* Top Profile Summary Header Card */}
-      <Card className="border-[#DDD6E7] bg-[#EDE7F6] shadow-xs">
+      <Card className="border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)]">
         <CardContent className="p-6">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
             <div className="space-y-2">
               <div className="flex items-center gap-3">
-                <h2 className="text-2xl font-bold text-[#3A3A52] tracking-tight">
+                <h2 className="text-2xl font-bold text-[var(--color-text-primary)] tracking-tight">
                   {contact.name || resume.candidate_name
                     ? formatTitleCase(contact.name || resume.candidate_name)
                     : "Candidate Profile"}
@@ -123,32 +123,32 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
                   Parsed by Agent
                 </Badge>
                 {resume.isDemo && (
-                  <span className="text-[10px] bg-amber-100 text-amber-800 border border-amber-300 px-2 py-0.5 rounded font-bold uppercase tracking-wider shrink-0">
+                  <span className="text-[10px] bg-[var(--color-surface-secondary)] text-[var(--color-warning)] border border-[var(--color-border)] px-2 py-0.5 rounded font-bold uppercase tracking-wider shrink-0">
                     Demo Data
                   </span>
                 )}
               </div>
 
               {/* Contact Chips */}
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#5C5C7A] pt-1">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--color-text-secondary)] pt-1">
                 {contact.email && (
                   <a
                     href={`mailto:${contact.email}`}
-                    className="flex items-center gap-1.5 hover:text-[#7A2D4A] transition-colors"
+                    className="flex items-center gap-1.5 hover:text-[var(--color-primary)] transition-colors"
                   >
-                    <Mail className="h-3.5 w-3.5 text-[#7A2D4A]" />
+                    <Mail className="h-3.5 w-3.5 text-[var(--color-primary)]" />
                     <span>{contact.email}</span>
                   </a>
                 )}
                 {contact.phone && (
-                  <span className="flex items-center gap-1.5 text-[#5C5C7A]">
-                    <Phone className="h-3.5 w-3.5 text-[#5C5C7A]" />
+                  <span className="flex items-center gap-1.5 text-[var(--color-text-secondary)]">
+                    <Phone className="h-3.5 w-3.5 text-[var(--color-text-secondary)]" />
                     <span>{contact.phone}</span>
                   </span>
                 )}
                 {contact.location && (
-                  <span className="flex items-center gap-1.5 text-[#5C5C7A]">
-                    <MapPin className="h-3.5 w-3.5 text-[#5C5C7A]" />
+                  <span className="flex items-center gap-1.5 text-[var(--color-text-secondary)]">
+                    <MapPin className="h-3.5 w-3.5 text-[var(--color-text-secondary)]" />
                     <span>{contact.location}</span>
                   </span>
                 )}
@@ -161,9 +161,9 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
                     href={contact.linkedin_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white hover:bg-[#FAF7F3] text-xs text-[#3A3A52] transition-colors border border-[#DDD6E7]"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--color-surface-secondary)] hover:bg-[var(--color-surface)] text-xs text-[var(--color-text-primary)] transition-colors border border-[var(--color-border)]"
                   >
-                    <LinkedinIcon className="h-3.5 w-3.5 text-[#7A2D4A]" />
+                    <LinkedinIcon className="h-3.5 w-3.5 text-[var(--color-primary)]" />
                     <span>LinkedIn</span>
                   </a>
                 )}
@@ -172,9 +172,9 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
                     href={contact.github_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white hover:bg-[#FAF7F3] text-xs text-[#3A3A52] transition-colors border border-[#DDD6E7]"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--color-surface-secondary)] hover:bg-[var(--color-surface)] text-xs text-[var(--color-text-primary)] transition-colors border border-[var(--color-border)]"
                   >
-                    <GithubIcon className="h-3.5 w-3.5 text-[#3A3A52]" />
+                    <GithubIcon className="h-3.5 w-3.5 text-[var(--color-text-primary)]" />
                     <span>GitHub</span>
                   </a>
                 )}
@@ -183,9 +183,9 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
                     href={contact.portfolio_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white hover:bg-[#FAF7F3] text-xs text-[#3A3A52] transition-colors border border-[#DDD6E7]"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--color-surface-secondary)] hover:bg-[var(--color-surface)] text-xs text-[var(--color-text-primary)] transition-colors border border-[var(--color-border)]"
                   >
-                    <Globe className="h-3.5 w-3.5 text-emerald-700" />
+                    <Globe className="h-3.5 w-3.5 text-[var(--color-success)]" />
                     <span>Portfolio</span>
                   </a>
                 )}
@@ -194,34 +194,34 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
 
             {/* Quick Metrics */}
             <div className="flex sm:flex-col gap-2 shrink-0">
-              <div className="rounded-xl bg-white p-3 border border-[#DDD6E7] text-center min-w-[110px] shadow-xs">
-                <div className="text-xl font-bold text-[#7A2D4A]">
+              <div className="rounded-xl bg-[var(--color-surface-secondary)] p-3 border border-[var(--color-border)] text-center min-w-[110px] shadow-xs">
+                <div className="text-xl font-bold text-[var(--color-primary)] tabular-nums">
                   {extractedSkills.length + manualSkills.length}
                 </div>
-                <div className="text-[11px] text-[#5C5C7A] uppercase tracking-wider">Total Skills</div>
+                <div className="text-[11px] text-[var(--color-text-muted)] uppercase tracking-wider">Total Skills</div>
               </div>
-              <div className="rounded-xl bg-white p-3 border border-[#DDD6E7] text-center min-w-[110px] shadow-xs">
-                <div className="text-xl font-bold text-emerald-800">{experience.length}</div>
-                <div className="text-[11px] text-[#5C5C7A] uppercase tracking-wider">Experience Roles</div>
+              <div className="rounded-xl bg-[var(--color-surface-secondary)] p-3 border border-[var(--color-border)] text-center min-w-[110px] shadow-xs">
+                <div className="text-xl font-bold text-[var(--color-success)] tabular-nums">{experience.length}</div>
+                <div className="text-[11px] text-[var(--color-text-muted)] uppercase tracking-wider">Experience Roles</div>
               </div>
             </div>
           </div>
 
           {/* Professional Summary with Provenance Indicator */}
           {currentSummary && (
-            <div className="mt-5 pt-4 border-t border-[#DDD6E7] space-y-2">
+            <div className="mt-5 pt-4 border-t border-[var(--color-border)] space-y-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <h4 className="text-xs font-semibold text-[#5C5C7A] uppercase tracking-wider">
+                  <h4 className="text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
                     Professional Summary
                   </h4>
                   {resume.edited_summary !== undefined ? (
-                    <Badge variant="outline" className="text-[10px] bg-amber-50 text-amber-800 border-amber-300">
+                    <Badge variant="outline" className="text-[10px] bg-[var(--color-surface-secondary)] text-[var(--color-warning)] border-[var(--color-border)]">
                       <UserCheck className="h-3 w-3 mr-1" />
                       Candidate Edited
                     </Badge>
                   ) : (
-                    <Badge variant="outline" className="text-[10px] bg-[#EDE7F6] text-[#7A2D4A] border-[#DDD6E7]">
+                    <Badge variant="outline" className="text-[10px] bg-[var(--color-surface-secondary)] text-[var(--color-primary)] border-[var(--color-border)]">
                       <Sparkles className="h-3 w-3 mr-1" />
                       AI Extracted
                     </Badge>
@@ -233,7 +233,7 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
                     setCustomSummary(currentSummary)
                     setIsEditingSummary(!isEditingSummary)
                   }}
-                  className="text-xs text-[#7A2D4A] hover:underline flex items-center gap-1"
+                  className="text-xs text-[var(--color-primary)] hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <Edit3 className="h-3 w-3" />
                   <span>{isEditingSummary ? "Cancel" : "Edit"}</span>
@@ -246,35 +246,35 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
                     value={customSummary}
                     onChange={(e) => setCustomSummary(e.target.value)}
                     rows={3}
-                    className="w-full text-xs p-2.5 rounded-lg border border-[#DDD6E7] bg-white text-[#3A3A52] focus:ring-1 focus:ring-[#7A2D4A] focus:outline-none"
+                    className="w-full text-xs p-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] focus:ring-1 focus:ring-[var(--color-primary)] focus:outline-none"
                   />
                   <div className="flex justify-end gap-2">
                     <Button size="sm" variant="ghost" onClick={() => setIsEditingSummary(false)}>
                       Cancel
                     </Button>
-                    <Button size="sm" onClick={handleSaveSummary} className="bg-[#7A2D4A] text-white">
+                    <Button size="sm" onClick={handleSaveSummary} className="bg-[var(--color-primary)] text-[var(--color-text-inverse)]">
                       Save Summary
                     </Button>
                   </div>
                 </div>
               ) : (
-                <p className="text-sm text-[#3A3A52] leading-relaxed">{currentSummary}</p>
+                <p className="text-sm text-[var(--color-text-primary)] leading-relaxed">{currentSummary}</p>
               )}
             </div>
           )}
         </CardContent>
       </Card>
 
-      {/* Skills Section with Clear Distinction between Extracted vs User Edited */}
-      <Card>
-        <CardHeader>
+      {/* Skills Section */}
+      <Card className="border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)]">
+        <CardHeader className="border-b border-[var(--color-border)]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <CardTitle className="text-base flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#7A2D4A]" />
+              <CardTitle className="text-base flex items-center gap-2 text-[var(--color-text-primary)]">
+                <Sparkles className="h-4 w-4 text-[var(--color-primary)]" />
                 Technical Skills & Tools ({extractedSkills.length + manualSkills.length})
               </CardTitle>
-              <p className="text-xs text-[#5C5C7A] mt-0.5">
+              <p className="text-xs text-[var(--color-text-secondary)] mt-0.5">
                 AI extracted skills from document and candidate-verified additions
               </p>
             </div>
@@ -287,21 +287,21 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
                 onChange={(e) => setNewSkillText(e.target.value)}
                 className="h-8 text-xs max-w-[160px] sm:max-w-[200px]"
               />
-              <Button type="submit" size="sm" variant="secondary" className="h-8 text-xs text-[#7A2D4A]">
+              <Button type="submit" size="sm" variant="secondary" className="h-8 text-xs text-[var(--color-primary)]">
                 <Plus className="h-3.5 w-3.5 mr-1" />
                 Add
               </Button>
             </form>
           </div>
         </CardHeader>
-        <CardContent className="space-y-5">
+        <CardContent className="space-y-5 pt-4">
           {/* AI Extracted Skills */}
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#5C5C7A]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
                 AI-Extracted Skills ({extractedSkills.length})
               </span>
-              <span className="text-[10px] bg-[#EDE7F6] text-[#7A2D4A] px-2 py-0.5 rounded font-mono font-medium border border-[#DDD6E7]">
+              <span className="text-[10px] bg-[var(--color-surface-secondary)] text-[var(--color-primary)] px-2 py-0.5 rounded font-mono font-medium border border-[var(--color-border)]">
                 Verified by Parser Agent
               </span>
             </div>
@@ -310,12 +310,12 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
 
           {/* Manually Added Skills */}
           {manualSkills.length > 0 && (
-            <div className="space-y-2 pt-3 border-t border-[#E5E3EB]">
+            <div className="space-y-2 pt-3 border-t border-[var(--color-border)]">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#7A2D4A]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]">
                   Manually Added by Candidate ({manualSkills.length})
                 </span>
-                <span className="text-[10px] bg-amber-50 text-amber-800 px-2 py-0.5 rounded font-mono font-medium border border-amber-200">
+                <span className="text-[10px] bg-[var(--color-surface-secondary)] text-[var(--color-warning)] px-2 py-0.5 rounded font-mono font-medium border border-[var(--color-border)]">
                   User Verified
                 </span>
               </div>
@@ -323,13 +323,13 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
                 {manualSkills.map((skill, idx) => (
                   <span
                     key={idx}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#F9EBF0] text-[#7A2D4A] border border-[#DDD6E7]"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[var(--color-surface-secondary)] text-[var(--color-primary)] border border-[var(--color-border)]"
                   >
                     <span>{skill}</span>
                     <button
                       type="button"
                       onClick={() => handleRemoveManualSkill(skill)}
-                      className="hover:text-red-700 focus:outline-none"
+                      className="hover:text-[var(--color-error)] focus:outline-none cursor-pointer"
                       title="Remove manual skill"
                     >
                       <X className="h-3 w-3" />
@@ -344,23 +344,23 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
 
       {/* Experience Timeline */}
       {experience.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base flex items-center gap-2">
-              <Briefcase className="h-4 w-4 text-[#7A2D4A]" />
+        <Card className="border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)]">
+          <CardHeader className="border-b border-[var(--color-border)]">
+            <CardTitle className="text-base flex items-center gap-2 text-[var(--color-text-primary)]">
+              <Briefcase className="h-4 w-4 text-[var(--color-primary)]" />
               Work Experience ({experience.length})
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-6">
+          <CardContent className="space-y-6 pt-4">
             {experience.map((exp, idx) => (
-              <div key={idx} className="relative pl-6 border-l-2 border-[#DDD6E7] space-y-2">
-                <div className="absolute -left-[9px] top-1 h-4 w-4 rounded-full bg-white border-2 border-[#7A2D4A]" />
+              <div key={idx} className="relative pl-6 border-l-2 border-[var(--color-border)] space-y-2">
+                <div className="absolute -left-[9px] top-1 h-4 w-4 rounded-full bg-[var(--color-surface)] border-2 border-[var(--color-primary)]" />
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <div>
-                    <h4 className="text-base font-semibold text-[#3A3A52]">{exp.title}</h4>
-                    <p className="text-sm text-[#7A2D4A] font-medium">{exp.company}</p>
+                    <h4 className="text-base font-semibold text-[var(--color-text-primary)]">{exp.title}</h4>
+                    <p className="text-sm text-[var(--color-primary)] font-medium">{exp.company}</p>
                   </div>
-                  <div className="text-xs text-[#5C5C7A] font-mono">
+                  <div className="text-xs text-[var(--color-text-secondary)] font-mono">
                     {exp.start_date || "N/A"} — {exp.is_current ? "Present" : exp.end_date || "N/A"}
                     {exp.location && ` • ${exp.location}`}
                   </div>
@@ -369,7 +369,7 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
                 {exp.description && (
                   Array.isArray(exp.description) ? (
                     exp.description.length > 0 && (
-                      <ul className="space-y-1.5 pt-1 text-sm text-[#3A3A52] list-disc list-outside pl-4">
+                      <ul className="space-y-1.5 pt-1 text-sm text-[var(--color-text-secondary)] list-disc list-outside pl-4">
                         {exp.description.map((bullet, bIdx) => (
                           <li key={bIdx} className="leading-relaxed">
                             {bullet}
@@ -378,7 +378,7 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
                       </ul>
                     )
                   ) : (
-                    <p className="pt-1 text-sm text-[#3A3A52] leading-relaxed">
+                    <p className="pt-1 text-sm text-[var(--color-text-secondary)] leading-relaxed">
                       {String(exp.description)}
                     </p>
                   )
@@ -393,23 +393,23 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Education */}
         {education.length > 0 && (
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base flex items-center gap-2">
-                <GraduationCap className="h-4 w-4 text-[#7A2D4A]" />
+          <Card className="border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)]">
+            <CardHeader className="border-b border-[var(--color-border)]">
+              <CardTitle className="text-base flex items-center gap-2 text-[var(--color-text-primary)]">
+                <GraduationCap className="h-4 w-4 text-[var(--color-primary)]" />
                 Education ({education.length})
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 pt-4">
               {education.map((edu, idx) => (
-                <div key={idx} className="p-3.5 rounded-xl bg-[#FAF7F3] border border-[#DDD6E7] space-y-1">
-                  <h4 className="text-sm font-semibold text-[#3A3A52]">{edu.institution}</h4>
-                  <p className="text-xs text-[#5C5C7A] font-medium">
+                <div key={idx} className="p-3.5 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-border)] space-y-1">
+                  <h4 className="text-sm font-semibold text-[var(--color-text-primary)]">{edu.institution}</h4>
+                  <p className="text-xs text-[var(--color-text-secondary)] font-medium">
                     {edu.degree} {edu.field_of_study ? `in ${edu.field_of_study}` : ""}
                   </p>
-                  <div className="flex items-center justify-between text-xs text-[#5C5C7A] pt-1">
+                  <div className="flex items-center justify-between text-xs text-[var(--color-text-secondary)] pt-1">
                     {edu.graduation_year && <span>Graduation: {edu.graduation_year}</span>}
-                    {edu.gpa && <span className="font-mono text-emerald-800">GPA: {edu.gpa}</span>}
+                    {edu.gpa && <span className="font-mono text-[var(--color-success)] font-bold">GPA: {edu.gpa}</span>}
                   </div>
                 </div>
               ))}
@@ -419,31 +419,31 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
 
         {/* Projects */}
         {projects.length > 0 && (
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base flex items-center gap-2">
-                <FolderGit2 className="h-4 w-4 text-[#7A2D4A]" />
+          <Card className="border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)]">
+            <CardHeader className="border-b border-[var(--color-border)]">
+              <CardTitle className="text-base flex items-center gap-2 text-[var(--color-text-primary)]">
+                <FolderGit2 className="h-4 w-4 text-[var(--color-primary)]" />
                 Featured Projects ({projects.length})
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 pt-4">
               {projects.map((proj, idx) => (
-                <div key={idx} className="p-3.5 rounded-xl bg-[#FAF7F3] border border-[#DDD6E7] space-y-2">
+                <div key={idx} className="p-3.5 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-border)] space-y-2">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-sm font-semibold text-[#3A3A52]">{proj.name}</h4>
+                    <h4 className="text-sm font-semibold text-[var(--color-text-primary)]">{proj.name}</h4>
                     {proj.url && (
                       <a
                         href={proj.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs text-[#7A2D4A] hover:underline flex items-center gap-1"
+                        className="text-xs text-[var(--color-primary)] hover:underline flex items-center gap-1"
                       >
                         <span>Repo</span>
                         <Globe className="h-3 w-3" />
                       </a>
                     )}
                   </div>
-                  {proj.description && <p className="text-xs text-[#5C5C7A] leading-relaxed">{proj.description}</p>}
+                  {proj.description && <p className="text-xs text-[var(--color-text-secondary)] leading-relaxed">{proj.description}</p>}
                   {proj.technologies && proj.technologies.length > 0 && (
                     <div className="pt-1">
                       <SkillBadges skills={proj.technologies} maxDisplay={4} />
@@ -458,21 +458,21 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
 
       {/* Certifications */}
       {certifications.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base flex items-center gap-2">
-              <Award className="h-4 w-4 text-[#7A2D4A]" />
+        <Card className="border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)]">
+          <CardHeader className="border-b border-[var(--color-border)]">
+            <CardTitle className="text-base flex items-center gap-2 text-[var(--color-text-primary)]">
+              <Award className="h-4 w-4 text-[var(--color-primary)]" />
               Certifications & Accreditations ({certifications.length})
             </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="pt-4">
             <div className="flex flex-wrap gap-2">
               {certifications.map((cert, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FAF7F3] border border-[#DDD6E7] text-xs text-[#3A3A52]"
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--color-surface-secondary)] border border-[var(--color-border)] text-xs text-[var(--color-text-primary)]"
                 >
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--color-success)] shrink-0" />
                   <span>{typeof cert === "string" ? cert : cert.name || "Certification"}</span>
                 </div>
               ))}

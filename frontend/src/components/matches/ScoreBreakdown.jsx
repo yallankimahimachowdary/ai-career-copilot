@@ -1,5 +1,4 @@
 import React from "react"
-import { Progress } from "@/components/ui/progress"
 import { formatPercent } from "@/lib/utils"
 
 export function ScoreBreakdown({ features = {} }) {
@@ -13,19 +12,19 @@ export function ScoreBreakdown({ features = {} }) {
     {
       label: "Skills Alignment",
       value: mustHave,
-      color: "bg-[#7A2D4A]",
+      color: "bg-[var(--color-primary)]",
       text: formatPercent(mustHave),
     },
     {
       label: "Experience Fit",
       value: Math.min(1, Math.max(0, expMatch)),
-      color: expMatch >= 0.75 ? "bg-emerald-600" : expMatch >= 0.4 ? "bg-amber-600" : "bg-red-600",
+      color: expMatch >= 0.75 ? "bg-[var(--color-success)]" : expMatch >= 0.4 ? "bg-[var(--color-warning)]" : "bg-[var(--color-error)]",
       text: formatPercent(expMatch),
     },
     {
       label: "Education Match",
       value: eduMatch,
-      color: "bg-[#5C5C7A]",
+      color: "bg-[var(--color-text-secondary)]",
       text: formatPercent(eduMatch),
     },
   ]
@@ -35,10 +34,10 @@ export function ScoreBreakdown({ features = {} }) {
       {items.map((item, idx) => (
         <div key={idx} className="space-y-1">
           <div className="flex justify-between text-xs font-medium">
-            <span className="text-[#5C5C7A]">{item.label}</span>
-            <span className="text-[#3A3A52] font-mono font-semibold">{item.text}</span>
+            <span className="text-[var(--color-text-secondary)]">{item.label}</span>
+            <span className="text-[var(--color-text-primary)] font-mono font-semibold">{item.text}</span>
           </div>
-          <div className="h-1.5 w-full bg-[#EDE7F6] rounded-full overflow-hidden">
+          <div className="h-1.5 w-full bg-[var(--color-surface-secondary)] rounded-full overflow-hidden">
             <div
               className={`h-full ${item.color} rounded-full transition-all duration-500`}
               style={{ width: `${Math.round(item.value * 100)}%` }}
@@ -49,3 +48,5 @@ export function ScoreBreakdown({ features = {} }) {
     </div>
   )
 }
+
+export default ScoreBreakdown

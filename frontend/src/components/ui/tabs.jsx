@@ -41,7 +41,7 @@ export function TabsList({ children, className, activeTab, onTabChange }) {
   return (
     <div
       className={cn(
-        "inline-flex h-11 items-center justify-start rounded-xl bg-[#EDE7F6] p-1 border border-[#DDD6E7] text-[#5C5C7A] gap-1",
+        "inline-flex h-11 items-center justify-start rounded-xl bg-[var(--color-surface-secondary)] p-1 border border-[var(--color-border)] text-[var(--color-text-secondary)] gap-1",
         className
       )}
     >
@@ -64,8 +64,8 @@ export function TabsTrigger({ value, children, className, isActive, onClick }) {
       className={cn(
         "inline-flex items-center justify-center whitespace-nowrap rounded-lg px-3.5 py-1.5 text-sm font-medium transition-all duration-150 cursor-pointer",
         isActive
-          ? "bg-white text-[#7A2D4A] shadow-xs font-semibold border border-[#DDD6E7]"
-          : "text-[#5C5C7A] hover:text-[#3A3A52] hover:bg-white/60",
+          ? "bg-[var(--color-surface)] text-[var(--color-primary)] shadow-xs font-semibold border border-[var(--color-border)]"
+          : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface)]/60",
         className
       )}
     >
@@ -79,7 +79,7 @@ export function TabsContent({ value, activeTab, children, className }) {
   return (
     <div
       tabIndex={0}
-      className={cn("mt-2 ring-offset-[#FAF7F3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A2D4A]", className)}
+      className={cn("mt-2 ring-offset-[var(--color-background)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-link)]", className)}
     >
       {children}
     </div>
