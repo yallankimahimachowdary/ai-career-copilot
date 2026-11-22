@@ -71,7 +71,7 @@ export function Sidebar({ isConnected = true, isOpen = false, onClose }) {
       {isOpen && (
         <div
           onClick={onClose}
-          className="fixed inset-0 bg-black/40 backdrop-blur-xs z-40 lg:hidden transition-opacity"
+          className="fixed inset-0 bg-[var(--color-navy)]/40 backdrop-blur-xs z-40 lg:hidden transition-opacity"
         />
       )}
 

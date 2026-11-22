@@ -58,30 +58,30 @@ export function MarketDashboard({
   return (
     <div className="space-y-6">
       {/* Search Header Bar */}
-      <Card className="border-[#DDD6E7] bg-white shadow-sm">
+      <Card className="border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)]">
         <CardContent className="p-5">
           <form onSubmit={handleRunSearch} className="flex flex-col sm:flex-row items-center gap-3">
             <div className="relative flex-1 w-full">
-              <Search className="h-4 w-4 absolute left-3 top-3 text-[#5C5C7A]" />
+              <Search className="h-4 w-4 absolute left-3 top-3 text-[var(--color-text-secondary)]" />
               <Input
                 placeholder="Target Job Title (e.g. Senior Backend Engineer, Data Scientist)..."
                 value={roleQuery}
                 onChange={(e) => setRoleQuery(e.target.value)}
-                className="pl-9 bg-white border-[#DDD6E7] text-[#3A3A52] focus:border-[#7A2D4A]"
+                className="pl-9 bg-[var(--color-surface)] border-[var(--color-border)] text-[var(--color-text-primary)] focus:border-[var(--color-primary)]"
               />
             </div>
 
             <div className="relative w-full sm:w-64">
-              <MapPin className="h-4 w-4 absolute left-3 top-3 text-[#5C5C7A]" />
+              <MapPin className="h-4 w-4 absolute left-3 top-3 text-[var(--color-text-secondary)]" />
               <Input
                 placeholder="Location filter (optional)..."
                 value={locationQuery}
                 onChange={(e) => setLocationQuery(e.target.value)}
-                className="pl-9 bg-white border-[#DDD6E7] text-[#3A3A52] focus:border-[#7A2D4A]"
+                className="pl-9 bg-[var(--color-surface)] border-[var(--color-border)] text-[var(--color-text-primary)] focus:border-[var(--color-primary)]"
               />
             </div>
 
-            <Button type="submit" variant="default" disabled={isLoading} className="shrink-0 w-full sm:w-auto bg-[#7A2D4A] hover:bg-[#63233B] text-white">
+            <Button type="submit" variant="default" disabled={isLoading} className="shrink-0 w-full sm:w-auto bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-text-inverse)]">
               {isLoading ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin mr-2" />
@@ -122,58 +122,58 @@ export function MarketDashboard({
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 w-full">
           <TabsTrigger value="overview" className="text-xs">
-            <PieChart className="h-3.5 w-3.5 mr-1.5 text-[#7A2D4A]" />
+            <PieChart className="h-3.5 w-3.5 mr-1.5 text-[var(--color-primary)]" />
             Role Overview
           </TabsTrigger>
           <TabsTrigger value="salary" className="text-xs">
-            <DollarSign className="h-3.5 w-3.5 mr-1.5 text-[#7A2D4A]" />
+            <DollarSign className="h-3.5 w-3.5 mr-1.5 text-[var(--color-primary)]" />
             Salary Spectrum
           </TabsTrigger>
           <TabsTrigger value="skills" className="text-xs">
-            <Flame className="h-3.5 w-3.5 mr-1.5 text-[#7A2D4A]" />
+            <Flame className="h-3.5 w-3.5 mr-1.5 text-[var(--color-primary)]" />
             Skill Demand
           </TabsTrigger>
           <TabsTrigger value="pathways" className="text-xs">
-            <GitFork className="h-3.5 w-3.5 mr-1.5 text-[#7A2D4A]" />
+            <GitFork className="h-3.5 w-3.5 mr-1.5 text-[var(--color-primary)]" />
             Role Pathways
           </TabsTrigger>
           <TabsTrigger value="heatmap" className="text-xs">
-            <MapPin className="h-3.5 w-3.5 mr-1.5 text-[#7A2D4A]" />
+            <MapPin className="h-3.5 w-3.5 mr-1.5 text-[var(--color-primary)]" />
             Geography
           </TabsTrigger>
           <TabsTrigger value="positioning" className="text-xs">
-            <Compass className="h-3.5 w-3.5 mr-1.5 text-[#7A2D4A]" />
+            <Compass className="h-3.5 w-3.5 mr-1.5 text-[var(--color-primary)]" />
             My Positioning
           </TabsTrigger>
           <TabsTrigger value="freshness" className="text-xs">
-            <ShieldCheck className="h-3.5 w-3.5 mr-1.5 text-[#7A2D4A]" />
+            <ShieldCheck className="h-3.5 w-3.5 mr-1.5 text-[var(--color-primary)]" />
             Data Freshness
           </TabsTrigger>
         </TabsList>
 
         {isLoading && (
           <div className="pt-4 space-y-4">
-            <div className="p-4 rounded-xl border border-[#DDD6E7] bg-[#EDE7F6]/60 flex items-center gap-3">
-              <Loader2 className="h-5 w-5 text-[#7A2D4A] animate-spin shrink-0" />
+            <div className="p-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-secondary)]/60 flex items-center gap-3">
+              <Loader2 className="h-5 w-5 text-[var(--color-primary)] animate-spin shrink-0" />
               <div>
-                <p className="text-xs font-semibold text-[#3A3A52]">Querying Labor Market Dataset</p>
-                <p className="text-[11px] text-[#5C5C7A]">
+                <p className="text-xs font-semibold text-[var(--color-text-primary)]">Querying Labor Market Dataset</p>
+                <p className="text-[11px] text-[var(--color-text-secondary)]">
                   Aggregating compensation percentiles, skill occurrences, and geographic distribution...
                 </p>
               </div>
             </div>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="h-28 rounded-xl border border-[#DDD6E7] bg-white p-5 animate-pulse space-y-3">
-                  <div className="h-3 bg-[#EDE7F6] rounded w-2/3" />
-                  <div className="h-7 bg-[#FAF7F3] rounded w-1/2" />
-                  <div className="h-2.5 bg-[#EDE7F6] rounded w-3/4" />
+                <div key={i} className="h-28 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 animate-pulse space-y-3">
+                  <div className="h-3 bg-[var(--color-surface-secondary)] rounded w-2/3" />
+                  <div className="h-7 bg-[var(--color-surface-secondary)] rounded w-1/2" />
+                  <div className="h-2.5 bg-[var(--color-surface-secondary)] rounded w-3/4" />
                 </div>
               ))}
             </div>
-            <div className="h-64 rounded-xl border border-[#DDD6E7] bg-white p-6 animate-pulse space-y-4">
-              <div className="h-4 bg-[#EDE7F6] rounded w-1/4" />
-              <div className="h-44 bg-[#FAF7F3] rounded" />
+            <div className="h-64 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 animate-pulse space-y-4">
+              <div className="h-4 bg-[var(--color-surface-secondary)] rounded w-1/4" />
+              <div className="h-44 bg-[var(--color-surface-secondary)] rounded" />
             </div>
           </div>
         )}

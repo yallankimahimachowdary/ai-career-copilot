@@ -17,7 +17,7 @@ import { formatCurrency } from "@/lib/utils"
 export function ResumePositioning({ positioning }) {
   if (!positioning) {
     return (
-      <div className="p-8 text-center text-xs text-slate-400 border border-slate-800 rounded-xl bg-slate-900/30">
+      <div className="p-8 text-center text-xs text-[var(--color-text-secondary)] border border-[var(--color-border)] rounded-xl bg-[var(--color-surface)]">
         No candidate positioning data generated. Make sure a resume is active.
       </div>
     )
@@ -51,24 +51,24 @@ export function ResumePositioning({ positioning }) {
   return (
     <div className="space-y-6">
       {/* Top Banner Card with Coverage Gauge */}
-      <Card className="border-[#DDD6E7] bg-[#EDE7F6]">
+      <Card className="border-[var(--color-border)] bg-[var(--color-surface-secondary)]">
         <CardContent className="p-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="space-y-2">
               <div className="flex items-center gap-2">
-                <Compass className="h-4 w-4 text-[#7A2D4A]" />
-                <span className="text-xs font-mono font-bold text-[#7A2D4A] uppercase tracking-wider">
+                <Compass className="h-4 w-4 text-[var(--color-primary)]" />
+                <span className="text-xs font-mono font-bold text-[var(--color-primary)] uppercase tracking-wider">
                   Candidate Market Alignment
                 </span>
               </div>
-              <h3 className="text-xl font-bold text-[#3A3A52]">{candidate_name}'s Market Fit</h3>
-              <p className="text-xs text-[#5C5C7A] leading-relaxed max-w-xl">
+              <h3 className="text-xl font-bold text-[var(--color-text-primary)]">{candidate_name}'s Market Fit</h3>
+              <p className="text-xs text-[var(--color-text-secondary)] leading-relaxed max-w-xl">
                 Benchmark based on {total_relevant_postings.toLocaleString()} relevant postings.
                 Identified {matched_skill_count} top-decile market competencies.
               </p>
               {salary_expectation_band?.median_annual && (
-                <div className="flex items-center gap-2 text-xs text-emerald-800 pt-1 font-medium">
-                  <DollarSign className="h-4 w-4 text-emerald-700" />
+                <div className="flex items-center gap-2 text-xs text-[var(--color-success)] pt-1 font-medium">
+                  <DollarSign className="h-4 w-4 text-[var(--color-success)]" />
                   <span>
                     Projected Compensation Range:{" "}
                     <strong>{formatCurrency(salary_expectation_band.median_annual)}</strong> (
@@ -86,7 +86,7 @@ export function ResumePositioning({ positioning }) {
                 strokeWidth={8}
                 label={`${Math.round(coverage_pct)}%`}
                 sublabel="Coverage"
-                color="#7A2D4A"
+                color="var(--color-primary)"
               />
             </div>
           </div>
@@ -95,17 +95,17 @@ export function ResumePositioning({ positioning }) {
 
       {/* Skills Alignment Matrix */}
       {skill_alignment.length > 0 && (
-        <Card className="border-[#DDD6E7] bg-white">
+        <Card className="border-[var(--color-border)] bg-[var(--color-surface)]">
           <CardHeader>
-            <CardTitle className="text-base flex items-center gap-2 text-[#3A3A52]">
-              <Sparkles className="h-4 w-4 text-[#7A2D4A]" />
+            <CardTitle className="text-base flex items-center gap-2 text-[var(--color-text-primary)]">
+              <Sparkles className="h-4 w-4 text-[var(--color-primary)]" />
               Skill Demand Alignment Matrix
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left">
-                <thead className="text-[11px] text-[#5C5C7A] uppercase bg-[#FAF7F3] border-b border-[#DDD6E7]">
+                <thead className="text-[11px] text-[var(--color-text-secondary)] uppercase bg-[var(--color-surface-secondary)] border-b border-[var(--color-border)]">
                   <tr>
                     <th className="py-3 px-4">Market Skill Requirement</th>
                     <th className="py-3 px-4">Market Demand</th>
@@ -113,23 +113,23 @@ export function ResumePositioning({ positioning }) {
                     <th className="py-3 px-4">Strategic Signal</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DDD6E7]">
+                <tbody className="divide-y divide-[var(--color-border)]">
                   {skill_alignment.map((item, idx) => {
                     const badge = getSignalBadge(item.signal)
                     return (
-                      <tr key={idx} className="hover:bg-[#FAF7F3] transition-colors">
-                        <td className="py-3 px-4 font-semibold text-[#3A3A52]">{item.skill}</td>
-                        <td className="py-3 px-4 font-mono text-[#5C5C7A]">
+                      <tr key={idx} className="hover:bg-[var(--color-surface-secondary)] transition-colors">
+                        <td className="py-3 px-4 font-semibold text-[var(--color-text-primary)]">{item.skill}</td>
+                        <td className="py-3 px-4 font-mono text-[var(--color-text-secondary)]">
                           {item.market_demand_pct}%
                         </td>
                         <td className="py-3 px-4">
                           {item.candidate_has ? (
-                            <span className="inline-flex items-center gap-1 text-emerald-800 font-medium">
-                              <CheckCircle className="h-3.5 w-3.5 text-emerald-700" /> Present
+                            <span className="inline-flex items-center gap-1 text-[var(--color-success)] font-medium">
+                              <CheckCircle className="h-3.5 w-3.5 text-[var(--color-success)]" /> Present
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-red-700 font-medium">
-                              <XCircle className="h-3.5 w-3.5 text-red-600" /> Missing
+                            <span className="inline-flex items-center gap-1 text-[var(--color-danger)] font-medium">
+                              <XCircle className="h-3.5 w-3.5 text-[var(--color-danger)]" /> Missing
                             </span>
                           )}
                         </td>
@@ -151,18 +151,18 @@ export function ResumePositioning({ positioning }) {
       {/* Strategic Positioning Tips & Competitive Locations */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {positioning_tips.length > 0 && (
-          <Card className="border-amber-200 bg-amber-50/60">
+          <Card className="border-[var(--color-warning)]/30 bg-[var(--color-warning)]/10">
             <CardHeader>
-              <CardTitle className="text-sm flex items-center gap-2 text-amber-800">
-                <Lightbulb className="h-4 w-4 text-amber-700" />
+              <CardTitle className="text-sm flex items-center gap-2 text-[var(--color-warning)]">
+                <Lightbulb className="h-4 w-4 text-[var(--color-warning)]" />
                 Strategic Positioning Directives
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <ul className="space-y-2.5 text-xs text-amber-900">
+              <ul className="space-y-2.5 text-xs text-[var(--color-warning)]">
                 {positioning_tips.map((tip, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="text-amber-700 font-bold">•</span>
+                    <span className="text-[var(--color-warning)] font-bold">•</span>
                     <span>{tip}</span>
                   </li>
                 ))}
@@ -172,9 +172,9 @@ export function ResumePositioning({ positioning }) {
         )}
 
         {competitive_locations.length > 0 && (
-          <Card className="border-[#DDD6E7] bg-white">
+          <Card className="border-[var(--color-border)] bg-[var(--color-surface)]">
             <CardHeader>
-              <CardTitle className="text-sm flex items-center gap-2 text-[#7A2D4A]">
+              <CardTitle className="text-sm flex items-center gap-2 text-[var(--color-primary)]">
                 <MapPin className="h-4 w-4" />
                 Most Competitive Geographic Markets
               </CardTitle>
@@ -184,9 +184,9 @@ export function ResumePositioning({ positioning }) {
                 {competitive_locations.map((loc, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF7F3] border border-[#DDD6E7] text-xs text-[#3A3A52]"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-surface-secondary)] border border-[var(--color-border)] text-xs text-[var(--color-text-primary)]"
                   >
-                    <MapPin className="h-3 w-3 text-[#5C5C7A]" />
+                    <MapPin className="h-3 w-3 text-[var(--color-text-secondary)]" />
                     <span>{loc}</span>
                   </div>
                 ))}
@@ -197,7 +197,7 @@ export function ResumePositioning({ positioning }) {
       </div>
 
       {market_narrative && (
-        <div className="p-4 rounded-xl bg-[#EDE7F6] border border-[#DDD6E7] text-xs text-[#3A3A52] leading-relaxed">
+        <div className="p-4 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-border)] text-xs text-[var(--color-text-primary)] leading-relaxed">
           <p>{market_narrative}</p>
         </div>
       )}

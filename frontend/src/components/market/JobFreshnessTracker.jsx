@@ -63,11 +63,11 @@ export function JobFreshnessTracker() {
   const isRunning = Boolean(statusData?.is_running || isTriggering)
 
   return (
-    <Card className="border-[#DDD6E7] bg-white shadow-xs">
+    <Card className="border-[var(--color-border)] bg-[var(--color-surface)] shadow-xs">
       <CardHeader className="pb-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <CardTitle className="text-base flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-[#7A2D4A]" />
+          <CardTitle className="text-base flex items-center gap-2 text-[var(--color-text-primary)]">
+            <ShieldCheck className="h-4 w-4 text-[var(--color-primary)]" />
             Job Market Data Freshness & Ingestion Health
           </CardTitle>
           <div className="flex items-center gap-2">
@@ -76,7 +76,7 @@ export function JobFreshnessTracker() {
               variant="outline"
               onClick={loadStatus}
               disabled={isLoadingStatus || isRunning}
-              className="text-xs h-8 border-[#DDD6E7] text-[#5C5C7A] hover:text-[#3A3A52]"
+              className="text-xs h-8 border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
             >
               <RefreshCw className={`h-3 w-3 mr-1.5 ${isLoadingStatus ? "animate-spin" : ""}`} />
               Check Status
@@ -85,7 +85,7 @@ export function JobFreshnessTracker() {
               size="sm"
               onClick={handleTriggerRefresh}
               disabled={isRunning}
-              className="text-xs h-8 bg-[#7A2D4A] hover:bg-[#63233B] text-white"
+              className="text-xs h-8 bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-text-inverse)]"
             >
               {isRunning ? (
                 <>
@@ -104,76 +104,76 @@ export function JobFreshnessTracker() {
       </CardHeader>
       <CardContent className="space-y-4">
         {actionMessage && (
-          <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+          <div className="p-3 rounded-xl bg-[var(--color-success)]/10 border border-[var(--color-success)]/30 text-xs text-[var(--color-success)] flex items-center gap-2">
+            <CheckCircle2 className="h-4 w-4 text-[var(--color-success)] shrink-0" />
             <span>{actionMessage}</span>
           </div>
         )}
 
         {actionError && (
-          <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 flex items-center gap-2">
-            <XCircle className="h-4 w-4 text-red-600 shrink-0" />
+          <div className="p-3 rounded-xl bg-[var(--color-danger)]/10 border border-[var(--color-danger)]/30 text-xs text-[var(--color-danger)] flex items-center gap-2">
+            <XCircle className="h-4 w-4 text-[var(--color-danger)] shrink-0" />
             <span>{actionError}</span>
           </div>
         )}
 
         {/* Live Status Summary Badges */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-800">
+          <div className="p-3 rounded-xl bg-[var(--color-success)]/10 border border-[var(--color-success)]/30 space-y-1">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-success)]">
               Fresh Postings
             </span>
-            <div className="text-lg font-bold text-emerald-900 font-mono">
+            <div className="text-lg font-bold text-[var(--color-success)] font-mono">
               {freshnessSummary.fresh_count !== undefined
                 ? freshnessSummary.fresh_count.toLocaleString()
                 : "Active"}
             </div>
-            <p className="text-[10px] text-emerald-700">Verified active & recently seen</p>
+            <p className="text-[10px] text-[var(--color-success)]">Verified active & recently seen</p>
           </div>
 
-          <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-1">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-800">
+          <div className="p-3 rounded-xl bg-[var(--color-warning)]/10 border border-[var(--color-warning)]/30 space-y-1">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-warning)]">
               Stale Postings
             </span>
-            <div className="text-lg font-bold text-amber-900 font-mono">
+            <div className="text-lg font-bold text-[var(--color-warning)] font-mono">
               {freshnessSummary.stale_count !== undefined
                 ? freshnessSummary.stale_count.toLocaleString()
                 : "0"}
             </div>
-            <p className="text-[10px] text-amber-700">&gt; 30 days without refresh</p>
+            <p className="text-[10px] text-[var(--color-warning)]">&gt; 30 days without refresh</p>
           </div>
 
-          <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-rose-800">
+          <div className="p-3 rounded-xl bg-[var(--color-danger)]/10 border border-[var(--color-danger)]/30 space-y-1">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-danger)]">
               Expired Postings
             </span>
-            <div className="text-lg font-bold text-rose-900 font-mono">
+            <div className="text-lg font-bold text-[var(--color-danger)] font-mono">
               {freshnessSummary.expired_count !== undefined
                 ? freshnessSummary.expired_count.toLocaleString()
                 : "0"}
             </div>
-            <p className="text-[10px] text-rose-700">Excluded from recommendations</p>
+            <p className="text-[10px] text-[var(--color-danger)]">Excluded from recommendations</p>
           </div>
 
-          <div className="p-3 rounded-xl bg-[#FAF7F3] border border-[#DDD6E7] space-y-1">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5C7A]">
+          <div className="p-3 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-border)] space-y-1">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-secondary)]">
               Ingestion State
             </span>
-            <div className="text-lg font-bold text-[#3A3A52] font-mono">
+            <div className="text-lg font-bold text-[var(--color-text-primary)] font-mono">
               {statusData?.is_running ? "Running" : "Idle"}
             </div>
-            <p className="text-[10px] text-[#5C5C7A]">Scheduler ready</p>
+            <p className="text-[10px] text-[var(--color-text-secondary)]">Scheduler ready</p>
           </div>
         </div>
 
         {/* Detailed Run Information */}
         {lastRun && (
-          <div className="rounded-xl border border-[#E5E3EB] bg-[#FAF7F3] p-3.5 space-y-2 text-xs">
+          <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-secondary)] p-3.5 space-y-2 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Clock className="h-3.5 w-3.5 text-[#7A2D4A]" />
-                <span className="font-semibold text-[#3A3A52]">Last Completed Ingestion Cycle:</span>
-                <span className="font-mono text-[#5C5C7A]">
+                <Clock className="h-3.5 w-3.5 text-[var(--color-primary)]" />
+                <span className="font-semibold text-[var(--color-text-primary)]">Last Completed Ingestion Cycle:</span>
+                <span className="font-mono text-[var(--color-text-secondary)]">
                   {lastRun.finished_at
                     ? new Date(lastRun.finished_at).toLocaleString()
                     : "Recently"}
@@ -183,17 +183,17 @@ export function JobFreshnessTracker() {
                 variant="outline"
                 className={
                   lastRun.status === "completed"
-                    ? "bg-emerald-50 text-emerald-800 border-emerald-300"
+                    ? "bg-[var(--color-success)]/10 text-[var(--color-success)] border-[var(--color-success)]/30"
                     : lastRun.status === "failed"
-                    ? "bg-red-50 text-red-800 border-red-300"
-                    : "bg-amber-50 text-amber-800 border-amber-300"
+                    ? "bg-[var(--color-danger)]/10 text-[var(--color-danger)] border-[var(--color-danger)]/30"
+                    : "bg-[var(--color-warning)]/10 text-[var(--color-warning)] border-[var(--color-warning)]/30"
                 }
               >
                 {lastRun.status?.toUpperCase() || "RECORDED"}
               </Badge>
             </div>
 
-            <div className="flex flex-wrap gap-x-6 gap-y-1 text-[#5C5C7A] text-[11px] pt-1">
+            <div className="flex flex-wrap gap-x-6 gap-y-1 text-[var(--color-text-secondary)] text-[11px] pt-1">
               {lastRun.duration_seconds !== null && (
                 <span>Duration: {lastRun.duration_seconds?.toFixed(2)}s</span>
               )}
@@ -204,7 +204,7 @@ export function JobFreshnessTracker() {
             </div>
 
             {lastRun.error_message && (
-              <div className="p-2 rounded bg-red-100 text-red-800 text-[11px] border border-red-200">
+              <div className="p-2 rounded bg-[var(--color-danger)]/10 text-[var(--color-danger)] text-[11px] border border-[var(--color-danger)]/30">
                 <strong>Ingestion Error ({lastRun.error_category}):</strong> {lastRun.error_message}
               </div>
             )}

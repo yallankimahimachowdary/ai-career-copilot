@@ -4,6 +4,7 @@ import { useAuth } from "@/context/AuthContext"
 import { Bot, Eye, EyeOff, Loader2, AlertCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { ThemeToggle } from "@/components/common/ThemeToggle"
 
 export function RegisterPage() {
   const { register } = useAuth()
@@ -45,7 +46,10 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[var(--color-background)] p-4 sm:p-6 lg:p-8 font-sans">
+    <div className="min-h-screen flex items-center justify-center bg-[var(--color-background)] p-4 sm:p-6 lg:p-8 font-sans relative">
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
       <div className="w-full max-w-md space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">
