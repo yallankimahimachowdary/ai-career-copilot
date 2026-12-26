@@ -2,7 +2,15 @@ import * as React from "react"
 import { X } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-export function Dialog({ open, onOpenChange, children }) {
+export function Dialog({
+  open,
+  onOpenChange,
+  children,
+  className = "max-w-4xl",
+  id,
+  "aria-labelledby": ariaLabelledby,
+  "aria-describedby": ariaDescribedby,
+}) {
   React.useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape" && open) {
@@ -31,10 +39,22 @@ export function Dialog({ open, onOpenChange, children }) {
         onClick={() => onOpenChange?.(false)}
       />
       {/* Content Container */}
-      <div className="relative z-50 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-raised)] transition-all animate-in zoom-in-95 duration-200 text-[var(--color-text-primary)]">
+      <div
+        id={id}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={ariaLabelledby}
+        aria-describedby={ariaDescribedby}
+        className={cn(
+          "relative z-50 w-full max-h-[90vh] overflow-y-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-raised)] transition-all animate-in zoom-in-95 duration-200 text-[var(--color-text-primary)]",
+          className
+        )}
+      >
         <button
+          type="button"
           onClick={() => onOpenChange?.(false)}
-          className="absolute right-4 top-4 rounded-lg p-1.5 text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
+          aria-label="Close dialog"
+          className="absolute right-4 top-4 rounded-lg p-1.5 text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-link)]"
         >
           <X className="h-5 w-5" />
         </button>
@@ -48,10 +68,10 @@ export function DialogHeader({ className, children }) {
   return <div className={cn("flex flex-col space-y-1.5 pb-4 border-b border-[var(--color-border)]", className)}>{children}</div>
 }
 
-export function DialogTitle({ className, children }) {
-  return <h2 className={cn("text-xl font-bold tracking-tight text-[var(--color-text-primary)]", className)}>{children}</h2>
+export function DialogTitle({ className, children, id }) {
+  return <h2 id={id} className={cn("text-xl font-bold tracking-tight text-[var(--color-text-primary)]", className)}>{children}</h2>
 }
 
-export function DialogDescription({ className, children }) {
-  return <p className={cn("text-sm text-[var(--color-text-secondary)]", className)}>{children}</p>
+export function DialogDescription({ className, children, id }) {
+  return <p id={id} className={cn("text-sm text-[var(--color-text-secondary)]", className)}>{children}</p>
 }

@@ -20,6 +20,7 @@ import { SkillBadges } from "./SkillBadges"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { CollapsibleSection } from "@/components/common/CollapsibleSection"
 import { formatTitleCase } from "@/lib/utils"
 
 function LinkedinIcon({ className = "h-3.5 w-3.5" }) {
@@ -35,6 +36,30 @@ function GithubIcon({ className = "h-3.5 w-3.5" }) {
     <svg className={className} fill="currentColor" viewBox="0 0 24 24">
       <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
     </svg>
+  )
+}
+
+function ProjectDescription({ text }) {
+  const [expanded, setExpanded] = useState(false)
+  if (!text) return null
+  const isLong = text.length > 180
+
+  return (
+    <div className="space-y-1">
+      <p className={`text-xs text-[var(--color-text-secondary)] leading-relaxed ${!expanded && isLong ? "line-clamp-3" : ""}`}>
+        {text}
+      </p>
+      {isLong && (
+        <button
+          type="button"
+          onClick={() => setExpanded(!expanded)}
+          aria-expanded={expanded}
+          className="text-xs font-medium text-[var(--color-link)] hover:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-link)] rounded inline-block"
+        >
+          {expanded ? "Show less" : "Show more"}
+        </button>
+      )}
+    </div>
   )
 }
 
@@ -390,95 +415,87 @@ export function ResumeProfileCard({ resume, onUpdateResume }) {
       )}
 
       {/* Projects & Education Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
         {/* Education */}
         {education.length > 0 && (
-          <Card className="border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)]">
-            <CardHeader className="border-b border-[var(--color-border)]">
-              <CardTitle className="text-base flex items-center gap-2 text-[var(--color-text-primary)]">
-                <GraduationCap className="h-4 w-4 text-[var(--color-primary)]" />
-                Education ({education.length})
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4 pt-4">
-              {education.map((edu, idx) => (
-                <div key={idx} className="p-3.5 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-border)] space-y-1">
-                  <h4 className="text-sm font-semibold text-[var(--color-text-primary)]">{edu.institution}</h4>
-                  <p className="text-xs text-[var(--color-text-secondary)] font-medium">
-                    {edu.degree} {edu.field_of_study ? `in ${edu.field_of_study}` : ""}
-                  </p>
-                  <div className="flex items-center justify-between text-xs text-[var(--color-text-secondary)] pt-1">
-                    {edu.graduation_year && <span>Graduation: {edu.graduation_year}</span>}
-                    {edu.gpa && <span className="font-mono text-[var(--color-success)] font-bold">GPA: {edu.gpa}</span>}
-                  </div>
+          <CollapsibleSection
+            title="Education"
+            count={education.length}
+            icon={GraduationCap}
+            defaultOpen={true}
+          >
+            {education.map((edu, idx) => (
+              <div key={idx} className="p-3.5 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-border)] space-y-1">
+                <h4 className="text-sm font-semibold text-[var(--color-text-primary)]">{edu.institution}</h4>
+                <p className="text-xs text-[var(--color-text-secondary)] font-medium">
+                  {edu.degree} {edu.field_of_study ? `in ${edu.field_of_study}` : ""}
+                </p>
+                <div className="flex items-center justify-between text-xs text-[var(--color-text-secondary)] pt-1">
+                  {edu.graduation_year && <span>Graduation: {edu.graduation_year}</span>}
+                  {edu.gpa && <span className="font-mono text-[var(--color-success)] font-bold">GPA: {edu.gpa}</span>}
                 </div>
-              ))}
-            </CardContent>
-          </Card>
+              </div>
+            ))}
+          </CollapsibleSection>
         )}
 
         {/* Projects */}
         {projects.length > 0 && (
-          <Card className="border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)]">
-            <CardHeader className="border-b border-[var(--color-border)]">
-              <CardTitle className="text-base flex items-center gap-2 text-[var(--color-text-primary)]">
-                <FolderGit2 className="h-4 w-4 text-[var(--color-primary)]" />
-                Featured Projects ({projects.length})
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4 pt-4">
-              {projects.map((proj, idx) => (
-                <div key={idx} className="p-3.5 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-border)] space-y-2">
-                  <div className="flex items-center justify-between">
-                    <h4 className="text-sm font-semibold text-[var(--color-text-primary)]">{proj.name}</h4>
-                    {proj.url && (
-                      <a
-                        href={proj.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs text-[var(--color-link)] hover:underline flex items-center gap-1"
-                      >
-                        <span>Repo</span>
-                        <Globe className="h-3 w-3" />
-                      </a>
-                    )}
-                  </div>
-                  {proj.description && <p className="text-xs text-[var(--color-text-secondary)] leading-relaxed">{proj.description}</p>}
-                  {proj.technologies && proj.technologies.length > 0 && (
-                    <div className="pt-1">
-                      <SkillBadges skills={proj.technologies} maxDisplay={4} />
-                    </div>
+          <CollapsibleSection
+            title="Featured Projects"
+            count={projects.length}
+            icon={FolderGit2}
+            defaultOpen={true}
+          >
+            {projects.map((proj, idx) => (
+              <div key={idx} className="p-3.5 rounded-xl bg-[var(--color-surface-secondary)] border border-[var(--color-border)] space-y-2">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-sm font-semibold text-[var(--color-text-primary)]">{proj.name}</h4>
+                  {proj.url && (
+                    <a
+                      href={proj.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-[var(--color-link)] hover:underline flex items-center gap-1"
+                    >
+                      <span>Repo</span>
+                      <Globe className="h-3 w-3" />
+                    </a>
                   )}
                 </div>
-              ))}
-            </CardContent>
-          </Card>
+                {proj.description && <ProjectDescription text={proj.description} />}
+                {proj.technologies && proj.technologies.length > 0 && (
+                  <div className="pt-1">
+                    <SkillBadges skills={proj.technologies} maxDisplay={4} />
+                  </div>
+                )}
+              </div>
+            ))}
+          </CollapsibleSection>
         )}
       </div>
 
       {/* Certifications */}
       {certifications.length > 0 && (
-        <Card className="border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)]">
-          <CardHeader className="border-b border-[var(--color-border)]">
-            <CardTitle className="text-base flex items-center gap-2 text-[var(--color-text-primary)]">
-              <Award className="h-4 w-4 text-[var(--color-primary)]" />
-              Certifications & Accreditations ({certifications.length})
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="pt-4">
-            <div className="flex flex-wrap gap-2">
-              {certifications.map((cert, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--color-surface-secondary)] border border-[var(--color-border)] text-xs text-[var(--color-text-primary)]"
-                >
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--color-success)] shrink-0" />
-                  <span>{typeof cert === "string" ? cert : cert.name || "Certification"}</span>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+        <CollapsibleSection
+          title="Certifications & Accreditations"
+          count={certifications.length}
+          icon={Award}
+          defaultOpen={true}
+          contentClassName="pt-4"
+        >
+          <div className="flex flex-wrap gap-2">
+            {certifications.map((cert, idx) => (
+              <div
+                key={idx}
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--color-surface-secondary)] border border-[var(--color-border)] text-xs text-[var(--color-text-primary)]"
+              >
+                <CheckCircle2 className="h-3.5 w-3.5 text-[var(--color-success)] shrink-0" />
+                <span>{typeof cert === "string" ? cert : cert.name || "Certification"}</span>
+              </div>
+            ))}
+          </div>
+        </CollapsibleSection>
       )}
     </div>
   )

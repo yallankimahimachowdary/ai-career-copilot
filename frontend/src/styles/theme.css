@@ -108,39 +108,28 @@
   --agent-market-bg: #142E36;
 }
 
-/* Scoped transition for theme switching (150ms) - excluded from SVGs and charts */
-html.theme-transitioning body,
-html.theme-transitioning header,
-html.theme-transitioning aside,
-html.theme-transitioning main,
-html.theme-transitioning nav,
-html.theme-transitioning section,
-html.theme-transitioning article,
-html.theme-transitioning div:not([data-recharts-surface]):not(svg *),
-html.theme-transitioning button,
-html.theme-transitioning input,
-html.theme-transitioning a,
-html.theme-transitioning p,
-html.theme-transitioning span,
-html.theme-transitioning h1,
-html.theme-transitioning h2,
-html.theme-transitioning h3,
-html.theme-transitioning h4 {
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease !important;
+/* View transitions for root theme switching (350ms crossfade) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 350ms;
+  animation-timing-function: ease;
+}
+
+/* Fallback class for browsers without document.startViewTransition (350ms) */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: background-color 350ms ease, color 350ms ease, border-color 350ms ease, fill 350ms ease, stroke 350ms ease, box-shadow 350ms ease !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.theme-transitioning body,
-  html.theme-transitioning header,
-  html.theme-transitioning aside,
-  html.theme-transitioning main,
-  html.theme-transitioning nav,
-  html.theme-transitioning section,
-  html.theme-transitioning article,
-  html.theme-transitioning div,
-  html.theme-transitioning button,
-  html.theme-transitioning input,
-  html.theme-transitioning a {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+  }
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
     transition: none !important;
   }
 }

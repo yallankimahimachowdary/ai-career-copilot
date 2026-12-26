@@ -13,6 +13,7 @@ import { MarketPage } from "@/pages/MarketPage"
 import { Sidebar } from "@/components/layout/Sidebar"
 import { Header } from "@/components/layout/Header"
 import { CopilotChatDrawer } from "@/components/chat/CopilotChatDrawer"
+import { useSidebar } from "@/hooks/useSidebar"
 import { apiClient } from "@/api/client"
 import { resumeApi } from "@/api/resumeApi"
 import { demoResume } from "@/demo/demoData"
@@ -28,6 +29,7 @@ function AuthenticatedApp() {
   const [isChatOpen, setIsChatOpen] = useState(false)
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
   const [demoError, setDemoError] = useState(null)
+  const { isCollapsed, toggleCollapsed } = useSidebar()
 
   // Check backend health on initial mount and interval
   useEffect(() => {
@@ -110,6 +112,8 @@ function AuthenticatedApp() {
         isConnected={isConnected}
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
+        isCollapsed={isCollapsed}
+        onToggleCollapse={toggleCollapsed}
       />
 
       {/* Main Content Area */}
@@ -120,9 +124,11 @@ function AuthenticatedApp() {
           isConnected={isConnected}
           onRefresh={() => window.location.reload()}
           onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)}
+          isCollapsed={isCollapsed}
+          onToggleCollapse={toggleCollapsed}
         />
 
-        <main className="flex-1 pb-28">
+        <main className="flex-1 pb-28 sm:pb-32">
           <Routes>
             <Route
               path="/dashboard"

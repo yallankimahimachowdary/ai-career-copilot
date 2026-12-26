@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react"
+import { flushSync } from "react-dom"
 
 const ThemeContext = createContext({
   theme: "light",
@@ -21,27 +22,14 @@ export function ThemeProvider({ children }) {
     return "light"
   })
 
-  const applyTheme = useCallback((newTheme, withTransition = false) => {
-    if (typeof document === "undefined") return
-    const root = document.documentElement
-
-    if (withTransition) {
-      root.classList.add("theme-transitioning")
-    }
-
-    root.setAttribute("data-theme", newTheme)
-
-    if (withTransition) {
-      window.setTimeout(() => {
-        root.classList.remove("theme-transitioning")
-      }, 160)
-    }
-  }, [])
-
+  // Sync data-theme attribute on mount / state change
   useEffect(() => {
-    applyTheme(theme, false)
-  }, [theme, applyTheme])
+    if (typeof document !== "undefined") {
+      document.documentElement.setAttribute("data-theme", theme)
+    }
+  }, [theme])
 
+  // Listen to OS-level theme changes when no explicit choice has been stored
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return
 
@@ -52,7 +40,7 @@ export function ThemeProvider({ children }) {
         // Follow OS theme changes only while no valid "theme" value is saved
         if (saved !== "light" && saved !== "dark") {
           const sysTheme = e.matches ? "dark" : "light"
-          setThemeState(sysTheme)
+          setTheme(sysTheme)
         }
       } catch {
         // ignore
@@ -63,19 +51,47 @@ export function ThemeProvider({ children }) {
     return () => mediaQuery.removeEventListener?.("change", handleChange)
   }, [])
 
-  const setTheme = useCallback(
-    (newTheme) => {
-      if (newTheme !== "light" && newTheme !== "dark") return
-      try {
-        localStorage.setItem("theme", newTheme)
-      } catch {
-        // ignore storage errors
-      }
+  const setTheme = useCallback((newTheme) => {
+    if (newTheme !== "light" && newTheme !== "dark") return
+    try {
+      localStorage.setItem("theme", newTheme)
+    } catch {
+      // ignore storage errors
+    }
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+    // If reduced motion is requested or running outside browser, apply instantly with no transition
+    if (typeof document === "undefined" || prefersReducedMotion) {
       setThemeState(newTheme)
-      applyTheme(newTheme, true)
-    },
-    [applyTheme]
-  )
+      if (typeof document !== "undefined") {
+        document.documentElement.setAttribute("data-theme", newTheme)
+      }
+      return
+    }
+
+    // Use view transition if supported
+    if (typeof document.startViewTransition === "function") {
+      document.startViewTransition(() => {
+        flushSync(() => {
+          setThemeState(newTheme)
+        })
+        document.documentElement.setAttribute("data-theme", newTheme)
+      })
+    } else {
+      // Fallback: temporary theme-switching class for 350ms
+      const root = document.documentElement
+      root.classList.add("theme-switching")
+      setThemeState(newTheme)
+      root.setAttribute("data-theme", newTheme)
+      window.setTimeout(() => {
+        root.classList.remove("theme-switching")
+      }, 350)
+    }
+  }, [])
 
   const toggleTheme = useCallback(() => {
     const next = theme === "dark" ? "light" : "dark"

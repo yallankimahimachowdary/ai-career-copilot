@@ -1,11 +1,19 @@
 import React from "react"
-import { ExternalLink, Sparkles, User, RefreshCw, Menu, LogOut } from "lucide-react"
+import { ExternalLink, Sparkles, User, RefreshCw, Menu, LogOut, PanelLeftOpen } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/common/ThemeToggle"
 import { formatTitleCase } from "@/lib/utils"
 import { useAuth } from "@/context/AuthContext"
 
-export function Header({ activeResume, onSelectDemoResume, isConnected, onRefresh, onToggleSidebar }) {
+export function Header({
+  activeResume,
+  onSelectDemoResume,
+  isConnected,
+  onRefresh,
+  onToggleSidebar,
+  isCollapsed = false,
+  onToggleCollapse,
+}) {
   const { user, logout } = useAuth()
 
   const displayName = activeResume?.candidate_name
@@ -21,6 +29,19 @@ export function Header({ activeResume, onSelectDemoResume, isConnected, onRefres
   return (
     <header className="h-16 border-b border-[var(--color-border)] bg-[var(--color-surface)] px-4 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-30 shadow-[var(--shadow-card)]">
       <div className="flex items-center gap-3 min-w-0">
+        {isCollapsed && onToggleCollapse && (
+          <button
+            type="button"
+            onClick={onToggleCollapse}
+            aria-label="Expand sidebar"
+            aria-expanded={false}
+            aria-controls="app-sidebar"
+            className="hidden lg:flex p-2 rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-link)]"
+          >
+            <PanelLeftOpen className="h-5 w-5" />
+          </button>
+        )}
+
         {onToggleSidebar && (
           <button
             onClick={onToggleSidebar}

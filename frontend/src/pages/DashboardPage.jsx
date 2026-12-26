@@ -113,7 +113,7 @@ export function DashboardPage({ activeResume, onSelectDemoResume, onSelectJobFor
                 <span>Personalized Career Co-Pilot</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--color-text-primary)]">
-                Welcome back, {studentName}
+                Welcome back, <span className="capitalize">{studentName}</span>
               </h1>
               <p className="text-sm text-[var(--color-text-secondary)] max-w-2xl leading-relaxed">
                 Your explainable multi-agent copilot evaluates technical job readiness, extracts profile entities,
